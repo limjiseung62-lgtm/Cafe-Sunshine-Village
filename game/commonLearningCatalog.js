@@ -21,13 +21,13 @@ export class CommonLearningCatalog extends QuestionPackCatalog {
         this.legacy = legacy;
         for (const s of subjects) {
             const u = s.units.find(u => u.grade === 4 && u.semester === 2 && u.unitId === 'sem2_unit4') ?? s.units[0];
-            this.setChoices(s.subject, [{ semesterKey: u.semesterKey, unitId: u.unitId, unitLabel: u.unitLabel, ...((issuedLocal()||studentCatalogMode())&&s.subject==='math'&&u.grade===4?{skillIds:[u.skills[0].id]}:{}) }]);
+            this.setChoices(s.subject, [{ semesterKey: u.semesterKey, unitId: u.unitId, unitLabel: u.unitLabel, ...(((issuedLocal()||studentCatalogMode())&&s.subject==='math'&&u.grade===4||globalThis.__QB3_MODE==='all-grades-installed'&&s.subject==='math')?{skillIds:[u.skills[0].id]}:{}) }]);
         }
     }
-    prepareResume(value) { this.resume = value ?? null; const c = value?.learning?.session?.common; globalThis.__SUNSHINE_EXPECTED_MATH_PIN=c?.subject==='math'?c.manifestSHA256:null; this.subjects=c?.subject==='math'&&![ISSUED_MANIFEST,'2947f91645686b9fc3b13bae9aa4c7f26e6180e1c623c91da5f935efe4a361fb'].includes(c.manifestSHA256)?(globalThis.__SUNSHINE_LEGACY_SUBJECTS??this.candidateSubjects):this.candidateSubjects; if (c?.version === 1 && this.subjects.some(s => s.subject === c.subject))
+    prepareResume(value) { this.resume = value ?? null;globalThis.__INTERNAL_RESTORE_CP=value?.learning?.session?.common??null; const c = value?.learning?.session?.common; globalThis.__SUNSHINE_EXPECTED_MATH_PIN=c?.subject==='math'?c.manifestSHA256:null; this.subjects=(globalThis.__QB3_MODE==='all-grades-installed')?this.candidateSubjects:c?.subject==='math'&&![ISSUED_MANIFEST,'2947f91645686b9fc3b13bae9aa4c7f26e6180e1c623c91da5f935efe4a361fb'].includes(c.manifestSHA256)?(globalThis.__SUNSHINE_LEGACY_SUBJECTS??this.candidateSubjects):this.candidateSubjects; if (c?.version === 1 && this.subjects.some(s => s.subject === c.subject))
         this.choice.set(c.subject, structuredClone(c.choices)); }
     choices(subject) { return structuredClone(this.choice.get(subject)); }
-    setChoices(subject, choices) { const s = this.subjects.find(s => s.subject === subject); if (!choices.length || choices.some(c => !s.units.some(u => u.semesterKey === c.semesterKey && u.unitId === c.unitId && (!c.skillIds || c.skillIds.length > 0 && c.skillIds.every(id => u.skills.some(k => k.id === id))))))
+    setChoices(subject, choices) { const s = this.subjects.find(s => s.subject === subject);if(globalThis.__QB3_MODE==='all-grades-installed'&&subject==='math')choices=choices.map(c=>({...c,skillIds:c.skillIds??[s.units.find(u=>u.unitId===c.unitId).skills[0].id]})); if (!choices.length || choices.some(c => !s.units.some(u => u.semesterKey === c.semesterKey && u.unitId === c.unitId && (!c.skillIds || c.skillIds.length > 0 && c.skillIds.every(id => u.skills.some(k => k.id === id))))))
         throw Error('학습 범위를 확인해 주세요.'); this.choice.set(subject, choices.map(c => ({ ...structuredClone(c), skillLabels: Object.fromEntries(s.units.find(u => u.semesterKey === c.semesterKey && u.unitId === c.unitId).skills.map(k => [k.id, k.label])) }))); }
     descriptors() { return this.subjects.map(s => { const c = this.choice.get(s.subject)[0], u = s.units.find(u => u.semesterKey === c.semesterKey && u.unitId === c.unitId); return { packId: s.packId, title: '공통 ' + s.label + ' · 학습 범위 선택', selectionLabel: s.label + ' · ' + this.choice.get(s.subject).map(c => c.unitLabel).join(', '), subject: s.label, grade: u.grade, semester: u.semester, unit: u.unitLabel, file: 'approved-common-bank', enabledForSelection: true, enabledForGrowth: true, approvedCommonSupply: true, defaultForSelection: s.subject === 'math' }; }); }
     async list() { const now = this.descriptors(), old = await this.legacy.list(); return [...now, ...old.filter(p => !now.some(n => n.packId === p.packId)).map(p => ({ ...p, enabledForSelection: false, enabledForGrowth: false }))]; }
@@ -47,7 +47,7 @@ export class CommonLearningCatalog extends QuestionPackCatalog {
         let seeded = false;
         for (const candidate of candidates) {
             // RC1 scoped rows are already hash-verified; prepare only the native handoff seed.
-            if (lean && [ISSUED_MANIFEST,'2947f91645686b9fc3b13bae9aa4c7f26e6180e1c623c91da5f935efe4a361fb'].includes(loaded.manifestSHA256) && seeded) continue;
+            if (lean && [ISSUED_MANIFEST,'2947f91645686b9fc3b13bae9aa4c7f26e6180e1c623c91da5f935efe4a361fb','d820850998ab0589b35a93d2879644585e1c1e5d82eff50dc3620dca916c1922'].includes(loaded.manifestSHA256) && seeded) continue;
             const q = bank.getQuestion(candidate.questionRef);
             if (ids.has(q.questionId))
                 continue;
@@ -82,7 +82,7 @@ export function mountCommonPicker(select, catalog) {
             first.checked = true;
             selected.push(s.units.find(u => u.unitId === first.value && u.grade === Number(grade.value) && u.semester === Number(semester.value)));
         }
-    } catalog.setChoices(s.subject, selected.map(u => ({ semesterKey: u.semesterKey, unitId: u.unitId, unitLabel: u.unitLabel, ...((issuedLocal()||studentCatalogMode())&&s.subject==='math'&&u.grade===4?{skillIds:[u.skills[0].id]}:{}) }))); select.value = s.packId; select.dispatchEvent(new Event('change')); host.querySelector('#study-title').textContent = s.label + ' · ' + selected.map(u => u.unitLabel).join(', '); skills(); };
+    } catalog.setChoices(s.subject, selected.map(u => ({ semesterKey: u.semesterKey, unitId: u.unitId, unitLabel: u.unitLabel, ...(((issuedLocal()||studentCatalogMode())&&s.subject==='math'&&u.grade===4||globalThis.__QB3_MODE==='all-grades-installed'&&s.subject==='math')?{skillIds:[u.skills[0].id]}:{}) }))); select.value = s.packId; select.dispatchEvent(new Event('change')); host.querySelector('#study-title').textContent = s.label + ' · ' + selected.map(u => u.unitLabel).join(', '); skills(); };
     const skills = () => { skillBox.querySelectorAll('label').forEach(l => l.remove()); const s = catalog.subjects.find(s => s.subject === subject.value); for (const choice of catalog.choices(s.subject)) {
         const u = s.units.find(u => u.unitId === choice.unitId && u.semesterKey === choice.semesterKey);
         for (const k of u.skills) {

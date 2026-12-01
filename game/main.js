@@ -77,6 +77,7 @@ setArcadeSound(id => { void feel.audio.effect(id); });
 const app = document.querySelector('#app');
 let commonFlow = null;
 let commonBusy = false;
+let commonDisplayController;
 const readVisits = new Set();
 let rereading = false;
 let specialAttempt = null;
@@ -137,10 +138,10 @@ staffRecoveryButton.onclick = () => { advanceTime(); if (!game || game.status !=
 } staffRecoveryButton.disabled = result.ok; if (result.ok)
     setTimeout(() => { staffRecoveryButton.disabled = false; }, 5000); };
 export async function startSession(session, pool, questionRandom, learningOptions = {}) { if (session.mode !== 'CAFE_GROWTH')
-    throw Error('이 버전은 내 카페 키우기만 지원해요. 기존 기록은 유지돼요.'); commonBusy = true; commonFlow = null; classroomElapsed = null; el('workers').innerHTML = ''; el('seats').innerHTML = ''; el('decor').innerHTML = ''; delete el('cafe-room').dataset.artLevel; guestLooks.clear(); preloadMotionSheets(); selectedGuest = null; detailKey = ''; app.classList.add('in-session'); game = session; recoverInteriorEditing(game); game.enableEvents(); if (game.status === 'CLOSED')
+    throw Error('이 버전은 내 카페 키우기만 지원해요. 기존 기록은 유지돼요.'); const retiringCommonRuntime=globalThis.__QB3_MODE==='all-grades-installed'?commonFlow?.loaded?.runtime:undefined; commonBusy = true; commonFlow = null; classroomElapsed = null; el('workers').innerHTML = ''; el('seats').innerHTML = ''; el('decor').innerHTML = ''; delete el('cafe-room').dataset.artLevel; guestLooks.clear(); preloadMotionSheets(); selectedGuest = null; detailKey = ''; app.classList.add('in-session'); game = session; recoverInteriorEditing(game); game.enableEvents(); if (game.status === 'CLOSED')
     game.events.close(); runUi.start(); clearTimeout(outcomeTimer); game.service.manualOwner = true; game.enableHallGrowth(); departure = new DepartureDialogue(); departureKey = ''; manualTipShown = false; autoTipShown = game.service.paid.length > 0; lastStaffCount = game.service.paid.length; hintUntil = 0; el('service-hint').hidden = true; receipt = []; stockKey = ""; displayedResult = null; clock.start(); ux.start(); feel.start(session); scene = new SpatialScene(game.cafeLevel, game.cafe.maxCustomers, true); scene.sync(game); readVisits.clear(); rereading = false; engine = createLearning(pool, session.policy.persistence === 'saved-cafe', questionRandom, learningOptions); analytics = new LearningAnalyticsV1(engine.provider.packId); const growthState = growthRuntime.begin(session, pool, { engine, analytics, readVisits: [] }, () => ({ engine, analytics, readVisits: [...readVisits], specialAttempt })); engine = growthState.engine; analytics = growthState.analytics; const commonSetup = pool?.[0]?.commonChoice; if (commonSetup) {
     try {
-        const saved = engine.common, loaded = await loadCommonRuntime(commonSetup.subject, saved?.choices ?? commonSetup.choices,{manifestSHA256:saved?.manifestSHA256});
+        const saved = engine.common, loaded = await loadCommonRuntime(commonSetup.subject, saved?.choices ?? commonSetup.choices,{manifestSHA256:saved?.manifestSHA256,checkpoint:saved});
         commonFlow = new CommonCafeFlow(loaded, saved?.choices ?? commonSetup.choices, saved);
         if (saved) {
             await restoreCommonArchive(commonFlow, saved, session.status === 'CLOSED' || growthRuntime.continuesCommon(session));
@@ -158,7 +159,7 @@ export async function startSession(session, pool, questionRandom, learningOption
         throw error;
     }
 } commonBusy = false; readVisits.clear(); growthState.readVisits.forEach(n => readVisits.add(n)); const sessionAnalytics = analytics; analytics.packName = pool?.[0]?.unit ?? '기본 학습'; void questionCatalog.list().then(list => { if (analytics === sessionAnalytics)
-    analytics.packName = list.find(p => p.packId === engine.provider.packId)?.selectionLabel ?? list.find(p => p.packId === engine.provider.packId)?.title ?? analytics.packName; }).catch(() => { }); game.enableHospitality(specialQuestions(engine.provider.list()).map(q => q.questionId)); specialAttempt = growthState.specialAttempt ?? null; active = null; feedback = null; panelOpen = false; investmentOpen = false; investmentMessage = ''; renderedInvestmentKey = ''; celebrationUntil = 0; productionUntil = 0; beginLongGrowth(session, growthRuntime.savedFor(session) ?? createGrowthSave(), growthRuntime.businessId(), () => modeFlow.flush()); try{await modeFlow.attach(session,pool)}catch(error){game=null;commonFlow=null;commonBusy=false;app.classList.remove('in-session');throw error} beginMiniUi(session, () => modeFlow.flush()); beginManagementUi(session, () => modeFlow.flush()); beginSpecializationUi(session, () => modeFlow.flush(), () => growthRuntime.businessId()); beginBranchUi(session, growthRuntime.savedFor(session) ?? createGrowthSave(), () => modeFlow.flush()); el('setup').hidden = true; releaseResultView(el('results')); el('results').hidden = true; el('problem-panel').hidden = true; el('playing').hidden = false; el('make').disabled = false; el('investment-panel').hidden = true; last = performance.now(); render(); await finalizeExternal(commonFlow, session, () => modeFlow.flush()); beginRenewalTutorials(session, () => modeFlow.flush(), commonFlow ? () => new CommonCafeFlow(commonFlow.loaded, structuredClone(commonFlow.choices)) : undefined); }
+    analytics.packName = list.find(p => p.packId === engine.provider.packId)?.selectionLabel ?? list.find(p => p.packId === engine.provider.packId)?.title ?? analytics.packName; }).catch(() => { }); game.enableHospitality(specialQuestions(engine.provider.list()).map(q => q.questionId)); specialAttempt = growthState.specialAttempt ?? null; active = null; feedback = null; panelOpen = false; investmentOpen = false; investmentMessage = ''; renderedInvestmentKey = ''; celebrationUntil = 0; productionUntil = 0; beginLongGrowth(session, growthRuntime.savedFor(session) ?? createGrowthSave(), growthRuntime.businessId(), () => modeFlow.flush()); try{await modeFlow.attach(session,pool);if(retiringCommonRuntime&&retiringCommonRuntime!==commonFlow?.loaded?.runtime)retiringCommonRuntime.dispose?.()}catch(error){game=null;commonFlow=null;commonBusy=false;app.classList.remove('in-session');throw error} beginMiniUi(session, () => modeFlow.flush()); beginManagementUi(session, () => modeFlow.flush()); beginSpecializationUi(session, () => modeFlow.flush(), () => growthRuntime.businessId()); beginBranchUi(session, growthRuntime.savedFor(session) ?? createGrowthSave(), () => modeFlow.flush()); el('setup').hidden = true; releaseResultView(el('results')); el('results').hidden = true; el('problem-panel').hidden = true; el('playing').hidden = false; el('make').disabled = false; el('investment-panel').hidden = true; last = performance.now(); render(); await finalizeExternal(commonFlow, session, () => modeFlow.flush()); beginRenewalTutorials(session, () => modeFlow.flush(), commonFlow ? () => new CommonCafeFlow(commonFlow.loaded, structuredClone(commonFlow.choices)) : undefined); }
 document.querySelectorAll('[data-focus-tab]').forEach(b => b.onclick = () => { if (game?.status !== 'RUNNING')
     return; investmentTab = b.dataset.focusTab; selectedGuest = null; detailKey = ''; el('guest-detail').hidden = true; investmentOpen = true; panelOpen = false; renderProblem(); renderInvestment(true); });
 el('invest').addEventListener('click', () => { investmentTab = 'cafe'; if (game?.status !== 'RUNNING')
@@ -233,6 +234,7 @@ function renderProblem() {
         reward.innerHTML = receipt.map(r => '<div data-reward="' + r.menuId + '">' + foodVisual(game.menus.find(m => m.menuId === r.menuId)) + '<b>' + r.name + '</b><strong>' + (r.quantity ? '+' + r.quantity : 'MAX · +0') + '</strong><small>' + r.stock + '/' + r.maxStock + '</small></div>').join('');
         p.querySelector('.feedback').append(reward);
     }
+    globalThis.__renderInternalQuestion?.(p,active,feedback);
     p.querySelectorAll('[data-answer]').forEach(b => b.onclick = () => submit(b.dataset.answer));
     el('answer-form')?.addEventListener('submit', e => { e.preventDefault(); submit(el('answer-input').value); });
     el('next')?.addEventListener('click', () => { if (commonFlow) {
@@ -468,7 +470,7 @@ function renderCompactStock() { if (!game)
     el('stocks').scrollLeft = offset;
 } for (const n of el('stocks').querySelectorAll('[data-stock]'))
     n.classList.toggle('staff-radar', game.staffAbilities.run?.radarMenu === n.dataset.stock && (game.staffAbilities.run?.radarUntil ?? 0) > game.elapsedTime); el('make').classList.toggle('needs-production', shortage > 0); }
-function returnToCafe() { clearTimeout(outcomeTimer); const rewards = [...document.querySelectorAll('[data-reward]')].filter(n => receipt.some(r => r.menuId === n.dataset.reward && r.quantity > 0)).slice(0, 6).map(n => ({ id: n.dataset.reward, rect: n.getBoundingClientRect(), html: n.querySelector('.food-art')?.outerHTML ?? '' })); panelOpen = false; if (feedback) {
+function returnToCafe() { commonDisplayController?.abort(); clearTimeout(outcomeTimer); const rewards = [...document.querySelectorAll('[data-reward]')].filter(n => receipt.some(r => r.menuId === n.dataset.reward && r.quantity > 0)).slice(0, 6).map(n => ({ id: n.dataset.reward, rect: n.getBoundingClientRect(), html: n.querySelector('.food-art')?.outerHTML ?? '' })); panelOpen = false; if (feedback) {
     active = null;
     feedback = null;
 } renderProblem(); render(); for (const reward of rewards) {
@@ -794,7 +796,6 @@ async function openCommonQuestion() { if (!commonFlow || commonBusy || game?.sta
         commonSaveBlocked('아직 출제 상태를 저장하지 못했어요.', true);
         return;
     }
-    commonBusy = false;
     selectedGuest = null;
     investmentOpen = false;
     el('investment-panel').hidden = true;
@@ -802,6 +803,7 @@ async function openCommonQuestion() { if (!commonFlow || commonBusy || game?.sta
     feedback = null;
     receipt = [];
     if (next.status !== 'question') {
+        commonBusy = false;
         active = null;
         const p = el('problem-panel');
         p.hidden = false;
@@ -811,7 +813,11 @@ async function openCommonQuestion() { if (!commonFlow || commonBusy || game?.sta
     }
     const q = next.question, choice = flow.choices.find(c => c.unitId === q.metadata.unitId && Number(c.semesterKey[1]) === q.metadata.grade && Number(c.semesterKey[3]) === q.metadata.semester);
     await globalThis.__QB3_onDelivery?.(q,next.delivery,game);
-    active = commonQuestion(q, engine.provider.packId, flow.choices, flow.loaded.subject, choice.unitLabel, await prepareCommonDisplay(q));
+    commonDisplayController?.abort();const controller=new AbortController();commonDisplayController=controller;
+    const diagram=await prepareCommonDisplay(q,controller.signal);
+    if(controller.signal.aborted||commonDisplayController!==controller||commonFlow!==flow||game?.status!=='RUNNING'||!panelOpen){commonBusy=false;return;}
+    active = commonQuestion(q, engine.provider.packId, flow.choices, flow.loaded.subject, choice.unitLabel, diagram);
+    commonBusy=false;
     el('problem-panel').dataset.commonQuestionId = q.questionId;
     Object.assign(active, { isTwin: next.delivery.role === 'instant-twin', isRemediation: next.delivery.role === 'instant-twin', sourceQuestionId: next.delivery.role === 'instant-twin' ? next.delivery.rootQuestionRef.questionId : undefined });
     renderProblem();

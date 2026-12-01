@@ -1,3 +1,4 @@
+import{splitImageDocuments}from'./diagramImageDocuments.js';
 export function escapeText(text) { return text.replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c])); }
 export function renderQuestionText(text) { text = text.replace(/^(\d+)\/(\d+)(L|m|kg)?$/, '[FRACTION:$1/$2]$3'); text = text.replace(/(?<![\w:/])(\d+)\s*(?:와|과)\s*(\d+)\/(\d+)/g, '[FRACTION:$1 $2/$3]'); const regex = /\[FRACTION:(?:(\d+) )?(\d+)\/(\d+)\]/g; let output = '', cursor = 0; for (const match of text.matchAll(regex)) {
     output += escapeText(text.slice(cursor, match.index)).replace(/\n/g, '<br>');
@@ -10,8 +11,12 @@ export function safeDiagram(svg) { return svg.length < 60000 && /^<svg\s/i.test(
 export function safeCommonDiagram(svg) { if (safeDiagram(svg))
     return true; const ids = new Set([...svg.matchAll(/\bid\s*=\s*(['"])([^'"]+)\1/g)].map(m => m[2])); let invalid = false; const checked = svg.replace(/url\(\s*(['"]?)#([A-Za-z_][\w:.-]*)\1\s*\)/gi, (_all, _quote, id) => { if (!ids.has(id))
     invalid = true; return 'approved-local-fragment'; }); return !invalid && safeDiagram(checked); }
-export function renderDiagram(svg, label = '도형', allowLocalRefs = false) { if (!svg || !(safeDiagram(svg) || allowLocalRefs && safeCommonDiagram(svg)))
-    return ''; const alt = /<title>([^<]+)<\/title>/.exec(svg)?.[1] ?? '문제에 제시된 도형'; const src = 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(svg); return '<figure class="question-diagram"><img src="' + escapeText(src) + '" alt="' + escapeText(alt) + '"><details><summary>' + escapeText(label) + ' 확대 / 접기</summary><div class="diagram-scroll"><img src="' + escapeText(src) + '" alt="' + escapeText(alt) + ' · 확대"></div></details></figure>'; }
+export function renderDiagram(svg, label = '도형', allowLocalRefs = false) {
+    const documents = splitImageDocuments(svg, s => safeDiagram(s) || allowLocalRefs && safeCommonDiagram(s));
+    if (!documents.length) return '';
+    const images = documents.map(document => { const alt = /<title>([^<]+)<\/title>/.exec(document)?.[1] ?? '문제에 제시된 도형'; const src = 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(document); return {src:escapeText(src),alt:escapeText(alt)}; });
+    return '<figure class="question-diagram">' + images.map(i=>'<img src="'+i.src+'" alt="'+i.alt+'">').join('') + '<details><summary>' + escapeText(label) + ' 확대 / 접기</summary><div class="diagram-scroll'+(documents.length>1?' multi-svg-scroll':'')+'">' + images.map(i=>'<img src="'+i.src+'" alt="'+i.alt+' · 확대">').join('') + '</div></details></figure>';
+}
 /** Lossless display-only compaction; originals and security limits remain unchanged. */
 export function compactCommonDiagram(svg) {
     if (!svg || svg.length < 60000)

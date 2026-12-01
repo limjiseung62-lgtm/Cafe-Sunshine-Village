@@ -1,0 +1,66 @@
+{
+  "mode": "production",
+  "consumerId": "cafe-learning-tycoon",
+  "gameId": "cafe",
+  "versionRoot": "https://school-quest-cplus.pages.dev/qb3-48/3.0.0-all-grades-operational.2/",
+  "installed": {
+    "state": "PINNED_48_STUDENT_RELEASE",
+    "supplierRoot": "https://school-quest-cplus.pages.dev/qb3-48/3.0.0-all-grades-operational.2/",
+    "contentManifestSHA256": "9db64afb564eb1431ef3b67071abd41dda1e8829731022922df00d117da2f8e5",
+    "studentClientSHA256": "a138cfe8058d97acec0a9bf67241730db0650e48a2d76d804530c24fed4ed150",
+    "manifestSHA256": "e7bd2c0d476323fa783148c35f685655735501a8a65403c0ab7e414b4ae4e2fd",
+    "scopeDigest": "e547e419974a3d3abed2b7edaeb48dbda887ef5078f34c3843dd8e8b335f513c",
+    "codeClosureSHA256": "45ca96b4ca12cc2a0e37e42813d89e79000f0e95c63fb01154fddfff0996d59f",
+    "publisherTrustSHA256": "cb99fb826bacf30a115dd28db813f2ba7e256c381f46e61704a651106c671df5",
+    "bindingPath": "consumers/cafe/binding.json",
+    "bindingSHA256": "bec824d868eee0d50312caefb0ec702f40140a1ace0afadc12aa8f565f51b1f7",
+    "activationPath": "consumers/cafe/activation.json",
+    "activationSHA256": "0f767b59da3d626f3944a18192824dede8a893960b08741cc0575a4b227e73ad"
+  },
+  "request": {
+    "consumerId": "cafe-learning-tycoon",
+    "gameId": "cafe",
+    "version": "sunshine-qb3-rc-20261201",
+    "build": "20261202-QB3-CAFE-INSTALLED-48-CONTINUITY-FIX-04",
+    "entrySHA256": "e80e23c9212d3f98f6259325104f5cf54550435e0d17116ce97ccbad19a61e42"
+  },
+  "operationalApprovalIssued": true,
+  "studentSupplyEnabled": true,
+  "receiverControls": {
+    "cafe": {
+      "bindingPath": "consumers/cafe/binding.json",
+      "bindingSHA256": "bec824d868eee0d50312caefb0ec702f40140a1ace0afadc12aa8f565f51b1f7",
+      "activationPath": "consumers/cafe/activation.json",
+      "activationSHA256": "0f767b59da3d626f3944a18192824dede8a893960b08741cc0575a4b227e73ad"
+    },
+    "survival": {
+      "bindingPath": "consumers/survival/binding.json",
+      "bindingSHA256": "9692fc9891e7e9107a9e2ef938f171fb559be85aa9b75595f9e750bc95084846",
+      "activationPath": "consumers/survival/activation.json",
+      "activationSHA256": "07564017551085481644ffdd5bd2ebbdcc89da1907096b62cf5157beafae6c51"
+    },
+    "math-defense": {
+      "bindingPath": "consumers/defense/binding.json",
+      "bindingSHA256": "be8e7cf03b8f450f3d260d8ae41928a7f66d083b15723a02e14760ba5d31facc",
+      "activationPath": "consumers/defense/activation.json",
+      "activationSHA256": "a92ab0ba73a24b5a8ec8f62b56f160aa68dedc12d4c52883cab872af832eda6f"
+    },
+    "magic-library": {
+      "bindingPath": "consumers/library/binding.json",
+      "bindingSHA256": "fe01bed1c6bac5bb898a0af1cc2387a804c20e8cff10b8ca752f82b46d0e3d27",
+      "activationPath": "consumers/library/activation.json",
+      "activationSHA256": "a313893f71a7ab2f1d1d73e49d701073521c25cb7e89c0f704d590e6433652ff"
+    }
+  },
+  "studentActivationApplied": false,
+  "purpose": "OWNER_VERIFIED_NATIVE_ADAPTER_REBIND_KIT_NOT_DEPLOYED",
+  "deploymentState": "LOCAL_KIT_NOT_APPLIED",
+  "generatedControlWindow": {
+    "startsAt": "2026-12-01T11:43:19.167Z",
+    "calendarExpiry": "2027-12-01T11:43:19.167Z",
+    "expiresAt": "2027-12-01T11:43:19.167Z",
+    "shorterRightsCapApplied": false,
+    "expiryIsExclusive": true,
+    "timeZone": "Asia/Seoul"
+  }
+}

@@ -1,30 +1,30 @@
 {
   "schema": "sunshine-local-consumer-binding/1",
-  "status": "APPROVED_FORMAL_STUDENT_RELEASE",
-  "version": "sunshine-part1-student-api-candidate.1",
-  "build": "20261123-STUDENT-API-638-1",
+  "status": "PINNED_TECHNICAL_RC_NOT_AUTHORITY",
+  "version": "sunshine-qb3-rc-20261201",
+  "build": "20261201-QB3-FINAL-INTEGRATION-RC",
   "targetURL": "https://limjiseung62-lgtm.github.io/Cafe-Sunshine-Village/",
   "namespace": "sunshine-village-official-v1/",
-  "studentActivation": true,
-  "manifestSHA256": "1e4acf80c8fb806b3b53339eca14252f4b6cace0c88c065d78e32b1545ce0f0e",
-  "publisherTrustSHA256": "d484e8d9e96106291a4084c5c2f49709fcee7e25c3be9bb87d497295d073284e",
-  "scopeDigest": "3d77e661b90e46641daa27eb37b4b8a8399a83f68105a5d274b45def3907300b",
+  "studentActivation": false,
+  "manifestSHA256": "9db64afb564eb1431ef3b67071abd41dda1e8829731022922df00d117da2f8e5",
+  "publisherTrustSHA256": null,
+  "scopeDigest": null,
   "entries": [
     {
       "path": "index.html",
-      "sha256": "e31b731dd936a489d1106c5835ae02f56e88b0960c94afbf0090418c72f5d188"
+      "sha256": "ff56a5653151bc19a01e7668e0b633c4eed65d0b711499a710990f83e42902f5"
     },
     {
       "path": "bootstrap.mjs",
-      "sha256": "4d2e9ddc3f91d1cb569ffd8542262fb737a20179c587146255378dbe46b4a0d5"
+      "sha256": "017b876e2d539f22e7dd8f2fdd96e428443150edf898613528b8d23387293395"
     },
     {
       "path": "game-bootstrap.mjs",
-      "sha256": "edd4e2d1c2be26cfe3060dd3e825b3b580659597a781c542b6f524df0f0749f7"
+      "sha256": "489694d0985eb506d6ace5ebede023f6bd254a828ea510d5e32735b38553214f"
     },
     {
       "path": "release-config.mjs",
-      "sha256": "158c17671ff579c03a1c0d7d5c07b28d7e540365098a4bccfba251fc4c163621"
+      "sha256": "bd1c0487de6be209737bb6df82cc193a2ce650ffd4f76076f8e48ad94a1b43bd"
     },
     {
       "path": "release-verifier.mjs",
@@ -56,7 +56,7 @@
     },
     {
       "path": "game/v30CommonEntry.js",
-      "sha256": "95b9a00767c4ba96d7883983400bb9578d269f29459c3fde39b46c326ab5df48"
+      "sha256": "3cbabde932fdd91569d4dc7791546abd273f7bef98cac415b99ec4c13fce99fb"
     },
     {
       "path": "game/issuedMathLocal.js",
@@ -76,11 +76,7 @@
     },
     {
       "path": "game/commonBankLoader.js",
-      "sha256": "9f2c8ac1b9c9d5db6bdff43c2d3cebdf0594857155734bbfa55114f5a5499565"
-    },
-    {
-      "path": "qb3-operational/runtime/entry.mjs",
-      "sha256": "a73f8fe13bd08dbc444d76d454b1e58af2929cc0cf289756c3129a102139bbb7"
+      "sha256": "908fb374dbd553320a119f0e03a1c5c6dafecaf200802d4c5d2408f0e4a19ec7"
     },
     {
       "path": "game/index.html",
@@ -108,11 +104,11 @@
     },
     {
       "path": "game/commonLearningCatalog.js",
-      "sha256": "1208111d77521dd15cad23a5321407e75e4d00ef145deecff2875b897b0430a2"
+      "sha256": "097da56c99604b42a38c98fc6a65608a6f005e553f49991376ab216641845090"
     },
     {
       "path": "game/externalLaunch.js",
-      "sha256": "1aaf44451a5577bede5de6d94b035c854249beda1d69a8fd075431d6d6dac6a1"
+      "sha256": "6dd4af2675b7e763795295f01b02fc8834927935b3ee6aade704ee986ede5109"
     },
     {
       "path": "game/sq-learning/catalog.json",
@@ -128,7 +124,47 @@
     },
     {
       "path": "game/sq-learning/receiver-catalog.mjs",
-      "sha256": "878e511bcd121b5ddcae9fe478f2a82245d8c0887f38d637431b0f5cbf79fab2"
+      "sha256": "ade268a35c4c04953cb3f3f496b75597f8dd2c4d2a5ed351fa41f7f91535c041"
+    },
+    {
+      "path": "game/internal-all-grades.mjs",
+      "sha256": "f55b5576edb07d19496202b1ea72a952276f09c70dc368a6f11b33dbca277a25"
+    },
+    {
+      "path": "game/commonContinuity.js",
+      "sha256": "cc0a7288daf5085848aef6c143b8e9b79e7ce43d3a3033e1ffb5dbe0979d34c6"
+    },
+    {
+      "path": "game/internalReadability.mjs",
+      "sha256": "d9519cd1b85628ddcc561e41744c858fffaebcfd1e122bdc8096c3b4a15db666"
+    },
+    {
+      "path": "game/internal-readability.css",
+      "sha256": "eb82a0fc737da6c6da9496ed9083852c2f7d2893dc0eba13ed0e94f839574956"
+    },
+    {
+      "path": "game/diagramImageDocuments.js",
+      "sha256": "f7ee897afc25570731c54f34fa3825770e329635e0dcf384628f924e5c2301ad"
+    },
+    {
+      "path": "game/commonSVGDisplay.js",
+      "sha256": "cf42552e2425be5317ee23cbfa72a45e4aae844f238a8214d7c2a78e809ba40b"
+    },
+    {
+      "path": "game/main.js",
+      "sha256": "ed67cb6985af746202088e9b42560ac253ad2f9140451392b0f67df23d62b10c"
+    },
+    {
+      "path": "game/svg-display/runtime/display-resolver.mjs",
+      "sha256": "4fc8c522394fc62150496ad9efdaf8851b21ec00a458389c5a8c3e699cf16169"
+    },
+    {
+      "path": "game/svg-display/manifest.json",
+      "sha256": "003adc8ab5a4b52c297ed95847f2959d0b0f8a67fa244743de872ff378170cc1"
+    },
+    {
+      "path": "game/svg-display/DISPLAY-PINS.json",
+      "sha256": "5129901f659960fe9773574b7668027eb6d9f346f2954e7217a85c350fe68ba8"
     }
   ],
   "distribution": "formal-student-operating"

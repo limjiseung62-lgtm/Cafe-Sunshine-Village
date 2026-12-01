@@ -1,0 +1,27 @@
+/* Internal candidate only. No question/answer/content/key changes. */
+#problem-panel.internal-readable-panel{width:min(740px,calc(100vw - 32px));max-height:calc(100dvh - 40px);left:16px;bottom:16px;padding:clamp(16px,2vw,28px);overflow-y:auto;overflow-x:hidden;overscroll-behavior:contain;scrollbar-gutter:stable;scroll-padding-block:20px;font-size:18px;line-height:1.75;word-break:keep-all;overflow-wrap:break-word}
+#problem-panel.internal-readable-panel .internal-qb-question{font-size:18px;line-height:1.8;word-break:keep-all;overflow-wrap:break-word}
+.internal-readable-panel .prompt-paragraph,.internal-readable-panel .clear-prompt{white-space:pre-line;margin-block:14px}
+.internal-readable-panel .qb-number-unit,.internal-readable-panel math,.internal-readable-panel .fraction{white-space:nowrap;word-break:normal;overflow-wrap:normal}
+.internal-readable-panel .internal-qb-choice{min-height:52px;font-size:18px;line-height:1.7;padding:14px;align-items:flex-start;word-break:keep-all;overflow-wrap:break-word;max-width:100%}
+.internal-readable-panel .choice-content{min-width:0;flex:1}
+.internal-readable-panel .choice-number{min-width:28px}
+.internal-readable-panel .qb-table-scroll{max-width:100%;overflow-x:auto;overscroll-behavior-x:contain;margin-block:14px;border:1px solid #b5b6a8;border-radius:8px;padding:4px}
+.internal-readable-panel table{border-collapse:collapse;font-size:17px;line-height:1.6}
+.internal-readable-panel td,.internal-readable-panel th{padding:10px;white-space:normal;word-break:keep-all}
+.internal-readable-panel svg{display:block;max-width:100%;height:auto;margin:14px auto}
+.internal-readable-panel .qb-diagram-tools{margin:16px 0;padding:8px;border:1px solid #b19462;border-radius:8px}
+.internal-readable-panel .qb-diagram-tools summary{cursor:pointer;min-height:48px;display:list-item;padding:10px;font-size:17px;font-weight:bold}
+.internal-readable-panel .qb-diagram-tools[open]{overflow:auto;max-height:65dvh}
+.internal-readable-panel .qb-diagram-tools[open] svg{max-width:none;min-width:480px;width:max(100%,600px);max-height:none}
+.internal-readable-panel .feedback{font-size:18px;line-height:1.8;word-break:keep-all;overflow-wrap:break-word}
+@media(max-width:600px){#problem-panel.internal-readable-panel{width:calc(100vw - 16px);left:8px;bottom:8px;max-height:calc(100dvh - 16px);padding:16px}.internal-readable-panel .internal-qb-question{font-size:18px}.internal-readable-panel .internal-qb-choice{font-size:18px;min-height:52px}}
+
+.internal-readable-panel .qb-zoom-hint{font-size:16px;line-height:1.7;margin:8px 2px;color:#55452f}
+
+/* Native answer-review and wrong-feedback controls also need touch-sized targets. */
+.internal-readable-panel summary{min-height:48px;padding:10px;font-size:17px;line-height:1.65;cursor:pointer}
+.internal-readable-panel .problem-head button,.internal-readable-panel #return-cafe{min-width:44px;min-height:48px}
+
+.internal-readable-panel .multi-svg-scroll img{display:block;margin:12px 0}
+.internal-readable-panel #internal-held-return{min-width:44px;min-height:48px}

@@ -1,0 +1,12 @@
+// Display-only derivative; canonical bank rows, hashes and learning ledgers stay unchanged.
+export async function createVerifiedSVGDisplayResolver({pinBytes,expectedPinsSHA256,baseURL,safeCommonDiagram,fetchImpl=fetch,cacheLimit=4*1024*1024}){
+ if(!(pinBytes instanceof Uint8Array)||typeof safeCommonDiagram!=='function'||!baseURL||!Number.isInteger(cacheLimit)||cacheLimit<0||cacheLimit>4*1024*1024)throw Error('INVALID_DISPLAY_CONFIGURATION');
+ const enc=new TextEncoder(),digest=async b=>[...new Uint8Array(await crypto.subtle.digest('SHA-256',b))].map(x=>x.toString(16).padStart(2,'0')).join('');
+ if(await digest(pinBytes)!==expectedPinsSHA256)throw Error('DISPLAY_PINS_HASH_MISMATCH');const pins=JSON.parse(new TextDecoder().decode(pinBytes)),cache=new Map();let cacheBytes=0,requests=0;
+ return{async resolve(row,{signal}={}){const source=row?.render?.svg??'';if(!source)return source;const pin=pins[row.questionId];if(!pin){if(source.length>=60000||!safeCommonDiagram(source))throw Error('HELD_OUTSIDE_VERIFIED_DISPLAY_SCOPE');return source;}
+  if(row.contentHash!==pin.contentHash||row.questionVersion!==pin.questionVersion)throw Error('DISPLAY_CANONICAL_IDENTITY_MISMATCH');if(await digest(enc.encode(source))!==pin.sourceSVG_SHA256)throw Error('DISPLAY_SOURCE_SVG_HASH_MISMATCH');signal?.throwIfAborted();
+  const old=cache.get(row.questionId);if(old){cache.delete(row.questionId);cache.set(row.questionId,old);return old.display;}
+  if(!/^display\/\d+\.svg$/.test(pin.file))throw Error('UNSAFE_DISPLAY_ASSET_PATH');requests++;const response=await fetchImpl(new URL(pin.file,baseURL),{signal});if(!response.ok)throw Error('DISPLAY_ASSET_LOAD_FAILED');const display=await response.text();if(await digest(enc.encode(display))!==pin.displaySVG_SHA256)throw Error('DISPLAY_ASSET_HASH_MISMATCH');if(display.length>=60000||!safeCommonDiagram(display))throw Error('DISPLAY_EXISTING_SAFETY_GATE_REJECTED');signal?.throwIfAborted();
+  const size=enc.encode(source).byteLength+enc.encode(display).byteLength;while(cache.size&&cacheBytes+size>cacheLimit){const [id,v]=cache.entries().next().value;cache.delete(id);cacheBytes-=v.size;}if(size<=cacheLimit&&cacheLimit){cache.set(row.questionId,{display,size});cacheBytes+=size;}return display;
+ },clear(){cache.clear();cacheBytes=0;},stats(){return{requests,entries:cache.size,serializedSourceAndDisplayBytes:cacheBytes,cacheLimit,eagerSVGRequests:0,canonicalRowsMutated:false};}};
+}

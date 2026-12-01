@@ -1,5 +1,6 @@
 // @ts-nocheck
-import { QB3_CONTINUITY_PIN } from './commonContinuity.js';
+import { QB3_CONTINUITY_PIN, INSTALLED_CONTINUITY_PIN } from './commonContinuity.js';
+import { isQB3Launch } from '../qb3/bridge.mjs';
 import { portalURL } from './sq-learning/portal-url.mjs';
 import { decodeLaunch, validateLaunch } from './sq-learning/launch.mjs';
 import { nativeChoices, checkResume, checkStart, sameChoices } from './sq-learning/cafe-policy.mjs';
@@ -11,7 +12,7 @@ let historical = false;
 addEventListener('hashchange', () => { if (launch || location.hash.startsWith('#sq'))
     location.reload(); });
 const key = () => 'sq-cafe-launch/' + launch.launchId;
-const continuous = () => launch?.subject === 'math' && launch?.manifestSHA256 === QB3_CONTINUITY_PIN;
+const continuous = () => launch?.subject === 'math' && (launch?.manifestSHA256 === QB3_CONTINUITY_PIN || (globalThis.__QB3_MODE === 'all-grades-installed' && launch?.manifestSHA256 === INSTALLED_CONTINUITY_PIN));
 const journal = () => { const raw = localStorage.getItem(key()); return raw ? JSON.parse(raw) : null; };
 export function manualReturn() { if(parent!==window&&parent.location.origin===location.origin&&parent.location.hash.startsWith('#sq'))parent.location.replace(parent.location.pathname+parent.location.search);else location.replace(location.pathname + location.search); }
 function banner(error = '') {
@@ -62,7 +63,9 @@ export async function attachExternal(c) {
         if (!['3.0.0-mega-rc.1', '3.1.0-renewal-rc.1', '3.1.0-renewal-rc.2', '3.2.0-growth-only-rc.1'].includes(version.version))
             throw Error('Cafe v3.0 실행 버전과 Pilot 기준 버전이 달라요.');
         const s = launch.scopes[0];
-        if(launch.subject==='math'&&s.grade===4&&launch.manifestSHA256!=='1e4acf80c8fb806b3b53339eca14252f4b6cace0c88c065d78e32b1545ce0f0e')throw Error('이 카페의 수학 4학년은 새 운영팩의 승인된 학습목표 선택이 필요해요. 이전 목표를 임의로 바꾸지 않았어요.');
+        const receiverProvider = catalog.providers[launch.subject]?.games?.[launch.gameId] ?? catalog.providers[launch.subject];
+        const installed48 = isQB3Launch() && launch.releaseRef === receiverProvider.releaseRef && launch.manifestSHA256 === receiverProvider.manifestSHA256;
+        if(launch.subject==='math'&&s.grade===4&&launch.manifestSHA256!=='1e4acf80c8fb806b3b53339eca14252f4b6cace0c88c065d78e32b1545ce0f0e'&&!installed48)throw Error('이 카페의 수학 4학년은 새 운영팩의 승인된 학습목표 선택이 필요해요. 이전 목표를 임의로 바꾸지 않았어요.');
         unit = catalog.units.find(u => u.subject === launch.subject && u.sourceId === s.sourceId && u.id === s.unitId);
         choices = nativeChoices(launch, catalog);
         await acquire();

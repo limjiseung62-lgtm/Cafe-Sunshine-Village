@@ -1,3 +1,4 @@
+import{renderLocalizedPNG}from'../qb3/bridge.mjs';
 import{prepareCommonDisplay}from'./commonSVGDisplay.js';
 import { compatibleCommonManifest } from './scienceOperational.js';
 import { replaceDownloadGroup } from './commonDownloadGroup.js';
@@ -83,7 +84,7 @@ async function render(flow, section, save) {
         status.textContent = archiveWarning;
         const files = section.querySelector('[data-common-files]');
         const action = (button, task) => button.addEventListener('click', () => { button.disabled = true; void task().catch(e => status.textContent = e instanceof Error ? e.message : '파일을 준비하지 못했어요.').finally(() => button.disabled = false); });
-        section.querySelectorAll('[data-common-png]').forEach(button => action(button, async () => { const r = button.dataset.commonPng === 'first' ? flow.firstReport : await flow.report(), pages = await flow.loaded.png.renderReportPNG(r); await replaceDownloadGroup(files, 'png-' + button.dataset.commonPng, pages); status.textContent = pages.length + '페이지를 준비했어요. 아래 파일 링크에서도 저장할 수 있어요.'; }));
+        section.querySelectorAll('[data-common-png]').forEach(button => action(button, async () => { const r = button.dataset.commonPng === 'first' ? flow.firstReport : await flow.report(), pages = await renderLocalizedPNG(flow.loaded.png,flow.loaded.reports,r); await replaceDownloadGroup(files, 'png-' + button.dataset.commonPng, pages); status.textContent = pages.length + '페이지를 준비했어요. 아래 파일 링크에서도 저장할 수 있어요.'; }));
         action(section.querySelector('[data-common-sheet]'), () => worksheet(flow, files));
         action(section.querySelector('[data-common-review]'), async () => { await openNotebook(flow, async () => { if (!await save())
             throw Error('카페 학습 저장에 실패했어요.'); await archive(flow); }, () => { void render(flow, section, save); }); });
@@ -164,7 +165,7 @@ catch {
     b.className = 'secondary';
     b.textContent = ({ 'math': '수학', 'science': '과학', 'korean-literacy': '국어', 'social-studies': '사회' }[item.subject] ?? '학습') + ' · ' + item.scope;
     b.onclick = () => { b.disabled = true; void (async () => { const raw = deploymentLocalStorage.getItem(archiveKey(item.id)); if (!raw)
-        throw Error('기록 파일을 찾지 못했어요.'); const loaded = await loadCommonRuntime(item.subject, JSON.parse(raw)?.body?.choices,{manifestSHA256:JSON.parse(raw)?.body?.manifestSHA256}), cp = await loaded.module.decode(raw), flow = new CommonCafeFlow(loaded, cp.choices, cp); await flow.restore(cp); archiveExpected.set(flow, raw); picker.close(); picker.remove(); const host = document.createElement('dialog'); host.className = 'common-notebook'; host.innerHTML = '<div id="common-past-result"></div><button class="secondary" data-close>닫기</button>'; document.body.append(host); const section = host.querySelector('#common-past-result'); await render(flow, section, async () => { await archive(flow); return true; }); host.querySelector('[data-close]').addEventListener('click', () => { host.close(); host.remove(); }); host.showModal(); })().catch(e => { b.after(document.createTextNode(e.message)); b.disabled = false; }); };
+        throw Error('기록 파일을 찾지 못했어요.'); const loaded = await loadCommonRuntime(item.subject, JSON.parse(raw)?.body?.choices,{manifestSHA256:JSON.parse(raw)?.body?.manifestSHA256,checkpoint:JSON.parse(raw)?.body}), cp = await loaded.module.decode(raw), flow = new CommonCafeFlow(loaded, cp.choices, cp); await flow.restore(cp); archiveExpected.set(flow, raw); picker.close(); picker.remove(); const host = document.createElement('dialog'); host.className = 'common-notebook'; host.innerHTML = '<div id="common-past-result"></div><button class="secondary" data-close>닫기</button>'; document.body.append(host); const section = host.querySelector('#common-past-result'); await render(flow, section, async () => { await archive(flow); return true; }); host.querySelector('[data-close]').addEventListener('click', () => { host.close(); host.remove(); }); host.showModal(); })().catch(e => { b.after(document.createTextNode(e.message)); b.disabled = false; }); };
     picker.querySelector('[data-list]').append(b);
 } if (!list.length)
     picker.querySelector('[data-list]').textContent = '영업이 끝나면 이곳에서 다시 복습할 수 있어요.'; picker.showModal(); }; card.append(button); }); }
