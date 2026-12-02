@@ -1,8 +1,8 @@
 {
-  "task": "QB3-CAFE-CONTINUITY-FIX-04-OWNER-REBIND",
+  "task": "QB3-CAFE-CACHE-AND-REPORT-METADATA-TECHNICAL-SUCCESSOR",
   "version": "sunshine-qb3-rc-20261201",
-  "build": "20261202-QB3-CAFE-INSTALLED-48-CONTINUITY-FIX-04",
-  "sourceBuild": "20261201-QB3-PRODUCTION-REBIND-01-NATIVE-FIX-02-CAFE-G4-CONTRACT-FIX-03",
+  "build": "20261202-QB3-CAFE-CACHE-REPORT-METADATA-02",
+  "sourceBuild": "20261202-QB3-CAFE-EXACT-9DB-FIRST-SEED-FIX-01",
   "transportVersion": "3.0.0-all-grades-operational.2",
   "sourceContentManifestSHA256": "9db64afb564eb1431ef3b67071abd41dda1e8829731022922df00d117da2f8e5",
   "gameplayOrStorageChanges": false,

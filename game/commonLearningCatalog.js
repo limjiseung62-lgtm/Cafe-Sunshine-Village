@@ -47,7 +47,7 @@ export class CommonLearningCatalog extends QuestionPackCatalog {
         let seeded = false;
         for (const candidate of candidates) {
             // RC1 scoped rows are already hash-verified; prepare only the native handoff seed.
-            if (lean && [ISSUED_MANIFEST,'2947f91645686b9fc3b13bae9aa4c7f26e6180e1c623c91da5f935efe4a361fb','d820850998ab0589b35a93d2879644585e1c1e5d82eff50dc3620dca916c1922'].includes(loaded.manifestSHA256) && seeded) continue;
+            if (lean && [ISSUED_MANIFEST,'2947f91645686b9fc3b13bae9aa4c7f26e6180e1c623c91da5f935efe4a361fb','d820850998ab0589b35a93d2879644585e1c1e5d82eff50dc3620dca916c1922','9db64afb564eb1431ef3b67071abd41dda1e8829731022922df00d117da2f8e5'].includes(loaded.manifestSHA256) && seeded) continue;
             const q = bank.getQuestion(candidate.questionRef);
             if (ids.has(q.questionId))
                 continue;
