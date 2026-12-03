@@ -12,15 +12,15 @@
   "entries": [
     {
       "path": "index.html",
-      "sha256": "ff56a5653151bc19a01e7668e0b633c4eed65d0b711499a710990f83e42902f5"
+      "sha256": "606640afb57f904cbc1852514d8fea08fac7f818271746082e2dc5167732441f"
     },
     {
       "path": "bootstrap.mjs",
-      "sha256": "017b876e2d539f22e7dd8f2fdd96e428443150edf898613528b8d23387293395"
+      "sha256": "470f6cfb8048d29e3044d7a9af2c5bdc909f482e57201bfd23065e5fa2c7e666"
     },
     {
       "path": "game-bootstrap.mjs",
-      "sha256": "489694d0985eb506d6ace5ebede023f6bd254a828ea510d5e32735b38553214f"
+      "sha256": "5de6e253c3352d852b1e15f9b935b036bbc7f2ff38feb036ad44ccd959107b79"
     },
     {
       "path": "release-config.mjs",
@@ -80,7 +80,7 @@
     },
     {
       "path": "game/index.html",
-      "sha256": "e80e23c9212d3f98f6259325104f5cf54550435e0d17116ce97ccbad19a61e42"
+      "sha256": "1e9737098acbfea39a430e56997ab7439fa28743980e27c9b1feec6eb8a2cf22"
     },
     {
       "path": "game/student-cafe-supply.js",

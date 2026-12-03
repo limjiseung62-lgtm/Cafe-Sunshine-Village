@@ -8,48 +8,48 @@
     "supplierRoot": "https://school-quest-cplus.pages.dev/qb3-48/3.0.0-all-grades-operational.2/",
     "contentManifestSHA256": "9db64afb564eb1431ef3b67071abd41dda1e8829731022922df00d117da2f8e5",
     "studentClientSHA256": "a138cfe8058d97acec0a9bf67241730db0650e48a2d76d804530c24fed4ed150",
-    "manifestSHA256": "8aac6e2d0d23a25881b7a91dec5bc30d1cb17e3440947d09c3b4caf1678785cb",
-    "scopeDigest": "eb6b57f16f8ed78f61b1736c1cbdab6881886707c5e3e94111a56ac72eb6d6c8",
+    "manifestSHA256": "bfd8194cf55c1ba80b1812098e473f23debc7f19d5f96f9a0ca956e53629b19c",
+    "scopeDigest": "5cc6cdd330caf751a944744467d2b703bf65d28a7ff619208ca96bb37eba92d8",
     "codeClosureSHA256": "45ca96b4ca12cc2a0e37e42813d89e79000f0e95c63fb01154fddfff0996d59f",
-    "publisherTrustSHA256": "9eb4adf4fc39e33960d25cd428281b740196baeedcb7ba61406b0fbe8f87a4c0",
+    "publisherTrustSHA256": "a998117b62d0712f9b058cefe0f46238bd26e93295a9765c55c60d89302f4c0d",
     "bindingPath": "consumers/cafe/binding.json",
-    "bindingSHA256": "f599a1beba2d168cef5941ecbfc185310f8312186b30ccff25ecb48af37d9a75",
+    "bindingSHA256": "668ad48f1daf2ffb4ea9efcbed583707f50016b2c92395317116008f0674f61c",
     "activationPath": "consumers/cafe/activation.json",
-    "activationSHA256": "25e95e1eb05b27b4bdf8c65b73d2e79186a7fb0186905b80f5827ff1022bc6bc"
+    "activationSHA256": "06715661b4fd799cd8bfedb2756e4dee716438e3c7f2727ebe42a11fb83089e6"
   },
   "request": {
     "consumerId": "cafe-learning-tycoon",
     "gameId": "cafe",
     "version": "sunshine-qb3-rc-20261201",
-    "build": "20261202-QB3-CAFE-CACHE-REPORT-METADATA-02",
-    "entrySHA256": "e80e23c9212d3f98f6259325104f5cf54550435e0d17116ce97ccbad19a61e42"
+    "build": "20261202-QB3-CAFE-CACHE-REPORT-METADATA-02-LOADING-UI-20261203-01-CAFE-LOADING-JSON-FIX-20261203-01",
+    "entrySHA256": "1e9737098acbfea39a430e56997ab7439fa28743980e27c9b1feec6eb8a2cf22"
   },
   "operationalApprovalIssued": true,
   "studentSupplyEnabled": true,
   "receiverControls": {
     "cafe": {
       "bindingPath": "consumers/cafe/binding.json",
-      "bindingSHA256": "f599a1beba2d168cef5941ecbfc185310f8312186b30ccff25ecb48af37d9a75",
+      "bindingSHA256": "668ad48f1daf2ffb4ea9efcbed583707f50016b2c92395317116008f0674f61c",
       "activationPath": "consumers/cafe/activation.json",
-      "activationSHA256": "25e95e1eb05b27b4bdf8c65b73d2e79186a7fb0186905b80f5827ff1022bc6bc"
+      "activationSHA256": "06715661b4fd799cd8bfedb2756e4dee716438e3c7f2727ebe42a11fb83089e6"
     },
     "survival": {
       "bindingPath": "consumers/survival/binding.json",
-      "bindingSHA256": "c650adea8a9cdcb0652395e17104b81aec9218d03d63398c0b38d87f1030a944",
+      "bindingSHA256": "ee10b7e153ad2bff6463874dcdf9cd72ea9d09b66c0da865ca40cff7227245ee",
       "activationPath": "consumers/survival/activation.json",
-      "activationSHA256": "8ba8639c56b17012bedb89cfd0480bcaa7a124cb5aa307500422a45ac4779960"
+      "activationSHA256": "b93fef0940e32b47e0d442ed63a680e34437aa57b0ebaccf85062ab0ad4d9d18"
     },
     "math-defense": {
       "bindingPath": "consumers/defense/binding.json",
-      "bindingSHA256": "9caa337020262871b3a5f69b2ecbb46805a300901b94306767fa024f51739712",
+      "bindingSHA256": "1a90f91069b19464611a3b12896ef9126047a339f841359d0b7c27f097b568b2",
       "activationPath": "consumers/defense/activation.json",
-      "activationSHA256": "7ac809d5df2379ea9880e898fb476ad7f4429a421cd6da7712b947b01c431edc"
+      "activationSHA256": "1c8c107a1446b185bde87e9df4b084a6dcb0b990db9a64adf99498c1d851e66f"
     },
     "magic-library": {
       "bindingPath": "consumers/library/binding.json",
-      "bindingSHA256": "17086b6bd20e1be591fa910cc074ae148ec5e5c7a455e200769ecce38cc20229",
+      "bindingSHA256": "9c69751aaba29f594802fcf3ecff1ad86ff1944061dce6e393da2da540c1e204",
       "activationPath": "consumers/library/activation.json",
-      "activationSHA256": "10480d500e096c2bbeacaf44ed310cd8eb1d5160788e7ba1e8d30b066101f252"
+      "activationSHA256": "953b2737f0e0912bba5a5b5e0e13c5cb9cf4ab00e54cb0cacb52690f89bc6383"
     }
   },
   "studentActivationApplied": false,

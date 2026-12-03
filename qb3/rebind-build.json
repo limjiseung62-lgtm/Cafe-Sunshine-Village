@@ -1,10 +1,12 @@
 {
-  "task": "QB3-CAFE-CACHE-AND-REPORT-METADATA-TECHNICAL-SUCCESSOR",
+  "task": "QB3-LOADING-UI-REBIND-FINAL-01",
   "version": "sunshine-qb3-rc-20261201",
-  "build": "20261202-QB3-CAFE-CACHE-REPORT-METADATA-02",
-  "sourceBuild": "20261202-QB3-CAFE-EXACT-9DB-FIRST-SEED-FIX-01",
+  "build": "20261202-QB3-CAFE-CACHE-REPORT-METADATA-02-LOADING-UI-20261203-01-CAFE-LOADING-JSON-FIX-20261203-01",
+  "sourceBuild": "20261202-QB3-CAFE-CACHE-REPORT-METADATA-02-LOADING-UI-20261203-01",
   "transportVersion": "3.0.0-all-grades-operational.2",
   "sourceContentManifestSHA256": "9db64afb564eb1431ef3b67071abd41dda1e8829731022922df00d117da2f8e5",
   "gameplayOrStorageChanges": false,
-  "nativeAdapterPatch": true
+  "nativeAdapterPatch": true,
+  "uiArtifactId": "SCHOOL-QUEST-LOADING-UI-FIX-01",
+  "contentChanged": false
 }
