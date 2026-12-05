@@ -1,3 +1,5 @@
+import{retainedUnitObjectives}from'https://school-quest-cplus.pages.dev/student-sdk/master-completion-01-candidate/common/src/boundary.mjs';
+import{providerForScope}from'https://school-quest-cplus.pages.dev/student-sdk/master-completion-01-candidate/common/src/provider-launch.mjs';
 // Adapted from the existing sq-math-launch/1 and Phase2A URL codec.
 // Transport never grants approval. The installed supplier remains authoritative.
 export const UNIT_VERSION='school-quest-launch/2';
@@ -11,12 +13,12 @@ export function validateLaunch(e,catalog,now=Date.now()){
  if(!Number.isSafeInteger(e.issuedAt)||!Number.isSafeInteger(e.expiresAt)||e.issuedAt>now+300000||e.expiresAt-e.issuedAt!==TTL)fail('실행 링크의 유효 시간이 지났거나 올바르지 않아요.');
  if(e.expiresAt<=now)fail('학습 링크의 유효 시간이 만료됐어요.','EXPIRED_LAUNCH');
  if(!catalog.providers[e.subject])fail('등록된 승인 문항팩이 없는 교과예요.');
- const provider=catalog.providers[e.subject].games?.[e.gameId]??catalog.providers[e.subject];
+ const provider=providerForScope(catalog,e.subject,e.scopes?.[0],e.gameId);
  if(e.releaseRef!==provider.releaseRef||e.manifestSHA256!==provider.manifestSHA256)fail('사이트와 게임의 문제은행 버전이 달라요.');
  if(!Array.isArray(e.scopes)||e.scopes.length!==1)fail('이번 Pilot에서는 단원 하나를 선택해 주세요.');
  const s=e.scopes[0],whole=e.schemaVersion===UNIT_VERSION;
  if(whole){
-  if(e.subject!=='math'||e.releaseRef!=='3.0.0-all-grades-provenance-candidate.2-qa.1'||e.manifestSHA256!=='9db64afb564eb1431ef3b67071abd41dda1e8829731022922df00d117da2f8e5'||s.selectionMode!=='unit')fail('단원 전체 학습을 지원하지 않는 문제팩이에요.');
+  if(e.subject!=='math'||!(provider.unitSelectionSupported===true||(e.releaseRef==='3.0.0-all-grades-provenance-candidate.2-qa.1'&&e.manifestSHA256==='9db64afb564eb1431ef3b67071abd41dda1e8829731022922df00d117da2f8e5'))||s.selectionMode!=='unit')fail('단원 전체 학습을 지원하지 않는 문제팩이에요.');
   keys(s,['sourceId','grade','semester','unitId','selectionMode','levels',...(Object.hasOwn(s,'learningObjectiveIds')?['learningObjectiveIds']:[])]);
  }else keys(s,['sourceId','grade','semester','unitId','learningObjectiveIds','levels']);
  const unit=catalog.units.find(u=>u.sourceId===s.sourceId&&u.grade===s.grade&&u.semester===s.semester&&u.id===s.unitId&&u.subject===e.subject);
@@ -36,7 +38,7 @@ export function validateLaunch(e,catalog,now=Date.now()){
 export function makeLaunch(unit,ids,catalog,now=Date.now(),id=crypto.randomUUID(),selectionMode='objectives'){
  const whole=selectionMode==='unit';if(!['unit','objectives'].includes(selectionMode))fail('학습 선택 방식을 확인해 주세요.');
  const levels=whole?[...unit.levels]:['korean-literacy','social-studies'].includes(unit.subject)?[...unit.levels]:[...new Set(unit.objectives.filter(o=>ids.includes(o.id)).flatMap(o=>o.levels))].sort();
- const provider=catalog.providers[unit.subject];
+ const provider=providerForScope(catalog,unit.subject,unit,'cafe');
  return validateLaunch({schemaVersion:whole?UNIT_VERSION:VERSION,launchId:id,issuedAt:now,expiresAt:now+TTL,gameId:'cafe',intent:'new-study-session',providerId:'common-public',releaseRef:provider.releaseRef,manifestSHA256:provider.manifestSHA256,subject:unit.subject,scopes:[{sourceId:unit.sourceId,grade:unit.grade,semester:unit.semester,unitId:unit.id,...(whole?{selectionMode:'unit'}:{learningObjectiveIds:[...ids]}),levels}]},catalog,now);
 }
 export function encodeLaunch(e,catalog,now=Date.now()){
@@ -58,7 +60,7 @@ export function decodeLaunch({hash='',href=''},catalog,now=Date.now()){
  uniqueJSONKeys(text);if(e.schemaVersion===UNIT_VERSION&&e.scopes?.some(s=>Object.hasOwn(s,'learningObjectiveIds')))fail('단원 전체 링크에는 목표 ID 배열을 넣지 않아요.');return validateLaunch(e,catalog,now);
 }
 
-export function forGame(e,gameId,catalog,now=Date.now()){const p=catalog.providers[e.subject]?.games?.[gameId]??catalog.providers[e.subject];if(!p)fail('등록되지 않은 공급자예요.');return validateLaunch({...structuredClone(e),gameId,releaseRef:p.releaseRef,manifestSHA256:p.manifestSHA256},catalog,now);}
+export function forGame(e,gameId,catalog,now=Date.now()){const p=providerForScope(catalog,e.subject,e.scopes?.[0],gameId);if(!p)fail('등록되지 않은 공급자예요.');return validateLaunch({...structuredClone(e),gameId,releaseRef:p.releaseRef,manifestSHA256:p.manifestSHA256},catalog,now);}
 
 // This checks game-owned optional save metadata without changing the common ledger.
 export function validateResolvedUnit(s,catalog){
@@ -66,5 +68,5 @@ export function validateResolvedUnit(s,catalog){
  if(s.selectionMode!=='unit')fail('저장한 학습 선택 방식이 올바르지 않아요.');
  const u=catalog.units.find(u=>u.subject==='math'&&u.sourceId===s.sourceId&&u.id===s.unitId);
  const equal=(a,b)=>Array.isArray(a)&&JSON.stringify([...a].sort())===JSON.stringify([...b].sort());
- if(!u||!equal(s.learningObjectiveIds,u.objectives.map(o=>o.id))||!equal(s.levels,u.levels))fail('단원 전체 학습의 저장된 범위가 달라요. 기존 기록을 보존했어요.');
+ if(!u||(!equal(s.learningObjectiveIds,u.objectives.map(o=>o.id))&&!retainedUnitObjectives(catalog,u,s.learningObjectiveIds))||!equal(s.levels,u.levels))fail('단원 전체 학습의 저장된 범위가 달라요. 기존 기록을 보존했어요.');
 }
