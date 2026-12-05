@@ -1,1 +1,1 @@
-import{loadReceiverCatalog as native}from'./receiver-catalog-original.mjs';import{isQB3Launch,launchCatalog}from'../../qb3/bridge.mjs';export async function loadReceiverCatalog(location){return isQB3Launch()?launchCatalog():native(location)}
+import{loadReceiverCatalog as native}from'./receiver-catalog-original.mjs';import{isQB3Launch,launchCatalog}from'../../qb3/bridge.mjs';export async function loadReceiverCatalog(location){return launchCatalog()}
