@@ -2,7 +2,7 @@
   "schema": "sunshine-local-consumer-binding/1",
   "status": "PINNED_TECHNICAL_RC_NOT_AUTHORITY",
   "version": "sunshine-qb3-rc-20261201",
-  "build": "MASTER-SDK-MIGRATION-20261205-CANDIDATE",
+  "build": "20261201-QB3-FINAL-INTEGRATION-RC",
   "targetURL": "https://limjiseung62-lgtm.github.io/Cafe-Sunshine-Village/",
   "namespace": "sunshine-village-official-v1/",
   "studentActivation": false,
@@ -24,7 +24,7 @@
     },
     {
       "path": "release-config.mjs",
-      "sha256": "3e979db4af8a85426773b9f5df2c718a9afa57ee76042d3d073e84564065698b"
+      "sha256": "bd1c0487de6be209737bb6df82cc193a2ce650ffd4f76076f8e48ad94a1b43bd"
     },
     {
       "path": "release-verifier.mjs",
@@ -76,7 +76,7 @@
     },
     {
       "path": "game/commonBankLoader.js",
-      "sha256": "ada28dffd485eb3fd2c15e3783139c2578638a976ca3fad68958033189e4e6cb"
+      "sha256": "908fb374dbd553320a119f0e03a1c5c6dafecaf200802d4c5d2408f0e4a19ec7"
     },
     {
       "path": "game/index.html",
@@ -108,7 +108,7 @@
     },
     {
       "path": "game/externalLaunch.js",
-      "sha256": "935fc3277d871d85cfc4283cc30a7d877073960ee3be2105d45e0dbda8fc1554"
+      "sha256": "6dd4af2675b7e763795295f01b02fc8834927935b3ee6aade704ee986ede5109"
     },
     {
       "path": "game/sq-learning/catalog.json",
@@ -124,7 +124,7 @@
     },
     {
       "path": "game/sq-learning/receiver-catalog.mjs",
-      "sha256": "95f1c99b08b043107c93d948090f08c7387f33ea11bd279101972a03b4b43567"
+      "sha256": "ade268a35c4c04953cb3f3f496b75597f8dd2c4d2a5ed351fa41f7f91535c041"
     },
     {
       "path": "game/internal-all-grades.mjs",
@@ -132,7 +132,7 @@
     },
     {
       "path": "game/commonContinuity.js",
-      "sha256": "879f1aa763d925c80cfbf4b62799615777ba2aac5ac09485d95b157d01bca9c7"
+      "sha256": "cc0a7288daf5085848aef6c143b8e9b79e7ce43d3a3033e1ffb5dbe0979d34c6"
     },
     {
       "path": "game/internalReadability.mjs",
@@ -167,8 +167,5 @@
       "sha256": "5129901f659960fe9773574b7668027eb6d9f346f2954e7217a85c350fe68ba8"
     }
   ],
-  "distribution": "formal-student-operating",
-  "state": "UNISSUED_CANDIDATE_BYTE_INVENTORY",
-  "operationalApprovalIssued": false,
-  "note": "Local byte inventory only. Startup additionally requires the independently issued common student SDK grant; this file grants no authority."
+  "distribution": "formal-student-operating"
 }

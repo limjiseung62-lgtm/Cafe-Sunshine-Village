@@ -1,7 +1,6 @@
-import{providerForScope}from'https://school-quest-cplus.pages.dev/student-sdk/master-completion-01-candidate/common/src/provider-launch.mjs';
 // @ts-nocheck
 import { QB3_CONTINUITY_PIN, INSTALLED_CONTINUITY_PIN } from './commonContinuity.js';
-import { isQB3Launch,mathProviderForScope,knownMathManifest } from '../qb3/bridge.mjs';
+import { isQB3Launch } from '../qb3/bridge.mjs';
 import { portalURL } from './sq-learning/portal-url.mjs';
 import { decodeLaunch, validateLaunch } from './sq-learning/launch.mjs';
 import { nativeChoices, checkResume, checkStart, sameChoices } from './sq-learning/cafe-policy.mjs';
@@ -13,7 +12,7 @@ let historical = false;
 addEventListener('hashchange', () => { if (launch || location.hash.startsWith('#sq'))
     location.reload(); });
 const key = () => 'sq-cafe-launch/' + launch.launchId;
-const continuous = () => launch?.subject === 'math' && (knownMathManifest(launch?.manifestSHA256) || launch?.manifestSHA256 === QB3_CONTINUITY_PIN || (globalThis.__QB3_MODE === 'all-grades-installed' && launch?.manifestSHA256 === INSTALLED_CONTINUITY_PIN));
+const continuous = () => launch?.subject === 'math' && (launch?.manifestSHA256 === QB3_CONTINUITY_PIN || (globalThis.__QB3_MODE === 'all-grades-installed' && launch?.manifestSHA256 === INSTALLED_CONTINUITY_PIN));
 const journal = () => { const raw = localStorage.getItem(key()); return raw ? JSON.parse(raw) : null; };
 export function manualReturn() { if(parent!==window&&parent.location.origin===location.origin&&parent.location.hash.startsWith('#sq'))parent.location.replace(parent.location.pathname+parent.location.search);else location.replace(location.pathname + location.search); }
 function banner(error = '') {
@@ -27,7 +26,7 @@ function banner(error = '') {
     box.replaceChildren();
     const title = document.createElement('strong'), p = document.createElement('p'), button = document.createElement('button'), back = document.createElement('a');
     title.textContent = error ? '학습 설정을 적용하지 않았어요' : 'School Quest × 내 카페 · 공통 문제은행';
-    p.textContent = error || `${unit.grade}학년 · ${({ 'math': '수학', 'science': '과학', 'korean-literacy': '국어', 'social-studies': '사회' }[launch.subject])} · ${unit.semester}학기 · ${unit.title??unit.label} · ${launch.scopes[0].learningObjectiveIds.length}개 학습목표`;
+    p.textContent = error || `${unit.grade}학년 · ${({ 'math': '수학', 'science': '과학', 'korean-literacy': '국어', 'social-studies': '사회' }[launch.subject])} · ${unit.semester}학기 · ${unit.title} · ${launch.scopes[0].learningObjectiveIds.length}개 학습목표`;
     p.setAttribute('role', error ? 'alert' : 'status');
     button.textContent = '기존 수동 선택으로 돌아가기';
     button.onclick = manualReturn;
@@ -64,7 +63,7 @@ export async function attachExternal(c) {
         if (!['3.0.0-mega-rc.1', '3.1.0-renewal-rc.1', '3.1.0-renewal-rc.2', '3.2.0-growth-only-rc.1'].includes(version.version))
             throw Error('Cafe v3.0 실행 버전과 Pilot 기준 버전이 달라요.');
         const s = launch.scopes[0];
-        const receiverProvider = providerForScope(catalog,launch.subject,s,launch.gameId);
+        const receiverProvider = catalog.providers[launch.subject]?.games?.[launch.gameId] ?? catalog.providers[launch.subject];
         const installed48 = isQB3Launch() && launch.releaseRef === receiverProvider.releaseRef && launch.manifestSHA256 === receiverProvider.manifestSHA256;
         if(launch.subject==='math'&&s.grade===4&&launch.manifestSHA256!=='1e4acf80c8fb806b3b53339eca14252f4b6cace0c88c065d78e32b1545ce0f0e'&&!installed48)throw Error('이 카페의 수학 4학년은 새 운영팩의 승인된 학습목표 선택이 필요해요. 이전 목표를 임의로 바꾸지 않았어요.');
         unit = catalog.units.find(u => u.subject === launch.subject && u.sourceId === s.sourceId && u.id === s.unitId);
@@ -97,7 +96,7 @@ export async function attachExternal(c) {
 }
 export function applyExternalPicker(select) { if (!launch || lastError)
     return; nativeCatalog.setChoices(launch.subject, choices); select.value = nativeCatalog.subjects.find(s => s.subject === launch.subject).packId; select.dispatchEvent(new Event('change')); select.parentElement.querySelector('.cafe-study-picker')?.setAttribute('hidden', ''); select.hidden = true; const title = document.getElementById('study-title'); if (title)
-    title.textContent = '포털에서 선택한 학습 · ' + (unit.title??unit.label); }
+    title.textContent = '포털에서 선택한 학습 · ' + unit.title; }
 export async function preflightExternal(resume) {
     if (!launch)
         return;

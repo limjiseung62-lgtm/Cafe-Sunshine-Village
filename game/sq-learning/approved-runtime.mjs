@@ -43,4 +43,7 @@ export async function createApprovedRuntime({manifestBytes,expectedManifestSHA25
  }
  return{info:{packId:manifest.packId,dataVersion:manifest.version,runtimeVersion:'approved-static-same-type/1',manifestSHA256:expectedManifestSHA256,operationalApproval:true,subjects:[subject],practicePolicy:TYPE_POLICY.version},get groups(){return clone(groups);},getSemesters:()=>['g4s2'],createBank};
 }
-export async function loadApprovedSubject(subject,consumer){if(consumer!=='cafe-learning-tycoon')throw Error('SDK_CONSUMER_MISMATCH');return(await import('../../qb3/bridge.mjs')).loadRegisteredSubject(subject);}
+const cache=new Map();export function loadApprovedSubject(subject,consumer='school-quest'){
+ bad(typePractice(subject),'UNSUPPORTED_SUBJECT');const id=subject+':'+consumer;
+ if(!cache.has(id))cache.set(id,(async()=>{const moduleURL=new URL(import.meta.url),root=moduleURL.pathname.includes('/sq-learning/')?new URL('./',moduleURL):new URL('/sq-learning/',location.origin),registry=await(await fetch(new URL('approved-registry.json',root))).json(),p=registry.providers[subject];bad(p,'UNREGISTERED_APPROVED_PACK');const base=new URL(p.base,root),readAsset=async name=>{bad(/^[a-zA-Z0-9.-]+$/.test(name),'UNSAFE_PATH');const r=await fetch(new URL(name,base));bad(r.ok,'PACK_HTTP_FAILURE');return new Uint8Array(await r.arrayBuffer());};return createApprovedRuntime({manifestBytes:await readAsset('manifest.json'),expectedManifestSHA256:p.manifestSHA256,readAsset,consumer});})().catch(e=>{cache.delete(id);throw e;}));return cache.get(id);
+}

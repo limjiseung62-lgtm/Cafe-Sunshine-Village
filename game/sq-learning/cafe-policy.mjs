@@ -1,5 +1,5 @@
 // Selection/identity checks only. Never selects questions, grades or grants rewards.
-export function nativeChoices(launch,catalog){const s=launch.scopes[0],u=catalog.units.find(u=>u.subject===launch.subject&&u.sourceId===s.sourceId&&u.id===s.unitId);return [{semesterKey:u.semesterKey??`g${u.grade}s${u.semester}`,unitId:s.unitId,unitLabel:u.title??u.label,...s.selectionMode?{selectionMode:s.selectionMode}:{},skillIds:[...s.learningObjectiveIds],levels:[...s.levels]}];}
+export function nativeChoices(launch,catalog){const s=launch.scopes[0],u=catalog.units.find(u=>u.subject===launch.subject&&u.sourceId===s.sourceId&&u.id===s.unitId);return [{semesterKey:u.semesterKey??u.sourceId.replace(/^(korean-literacy|social-studies):/,''),unitId:s.unitId,unitLabel:u.title,...s.selectionMode?{selectionMode:s.selectionMode}:{},skillIds:[...s.learningObjectiveIds],levels:[...s.levels]}];}
 const sorted=a=>[...(a??[])].sort();
 export function sameChoices(a,b){return JSON.stringify((a??[]).map(c=>[c.semesterKey,c.unitId,sorted(c.skillIds),sorted(c.levels)]).sort())===JSON.stringify((b??[]).map(c=>[c.semesterKey,c.unitId,sorted(c.skillIds),sorted(c.levels)]).sort());}
 export function checkResume(launch,choices,saved,journal){
