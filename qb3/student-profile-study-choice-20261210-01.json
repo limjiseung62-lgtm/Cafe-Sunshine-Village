@@ -1,0 +1,45 @@
+{
+  "schema": "student-operating-installation/1",
+  "state": "ISSUED_CAFE_CONSUMER_PENDING_PUBLIC_HTTPS",
+  "installed": {
+    "schema": "student-sdk-installed-consumer/1",
+    "state": "BOUND_CONSUMER_INSTALLATION",
+    "supplierRoot": "https://school-quest-cplus.pages.dev/qb3-48/3.0.0-all-grades-operational.2/",
+    "gameRoot": "https://limjiseung62-lgtm.github.io/Cafe-Sunshine-Village/",
+    "providerRoots": [
+      "https://school-quest-cplus.pages.dev/student-sdk/cafe-study-choice-20261210-01/"
+    ],
+    "scopeDigest": "d86b588f71bc0d9d6f3b48f200ce273184cc2636c65bcd6cc9ea9e6b302409e7",
+    "registryPath": "https://school-quest-cplus.pages.dev/student-sdk/cafe-study-choice-20261210-01/issuer/cafe-study-choice-20261210-01/registry.json",
+    "registrySHA256": "1f96bac3aab2a4458c2779db4e2651352e775a5579163f7ef62902c6ed418c3c",
+    "bindingPath": "https://school-quest-cplus.pages.dev/student-sdk/cafe-study-choice-20261210-01/issuer/cafe-study-choice-20261210-01/binding.json",
+    "bindingSHA256": "273d15873d4659a9394993164e4bdc9989478147746372a3b3a7e3ae751de19f",
+    "activationPath": "https://school-quest-cplus.pages.dev/student-sdk/cafe-study-choice-20261210-01/issuer/cafe-study-choice-20261210-01/activation.json",
+    "activationSHA256": "197d4bbd9e53797c752c837887ca01adea24f01db40873259d40a5625c357fe0",
+    "approvalPath": "https://school-quest-cplus.pages.dev/student-sdk/cafe-study-choice-20261210-01/issuer/cafe-study-choice-20261210-01/approval.json",
+    "approvalSHA256": "569f843b95969b2c01b73024039fd8ae4aac1f51bec2e0e802df840be0ba2740",
+    "scopePath": "https://school-quest-cplus.pages.dev/student-sdk/cafe-study-choice-20261210-01/issuer/cafe-study-choice-20261210-01/scope.json",
+    "consumerClosurePath": "https://school-quest-cplus.pages.dev/student-sdk/cafe-study-choice-20261210-01/issuer/cafe-study-choice-20261210-01/consumer-closure.json",
+    "consumerClosureManifestSHA256": "4e505fde6a3390484076ba54feab2ada546beed79dcaba56956fc7c9aeded9ab",
+    "runtimeClosurePath": "https://school-quest-cplus.pages.dev/student-sdk/cafe-study-choice-20261210-01/issuer/cafe-study-choice-20261210-01/runtime-closure.json",
+    "runtimeClosureSHA256": "c23dbf3cd8f1e8d7f9eb2c23f03f99f9bcd24c2423c8ef718988ca06daa246d4",
+    "catalogPath": "https://school-quest-cplus.pages.dev/student-sdk/cafe-study-choice-20261210-01/common/data/catalog.json",
+    "catalogSHA256": "659051dc5fb1fdfa34f287ebe6e53de4849d0f45fbc6fa383922841650367a48",
+    "providersPath": "https://school-quest-cplus.pages.dev/student-sdk/cafe-study-choice-20261210-01/providers.candidate.json",
+    "providersSHA256": "15f3f875cb2e824264f1907c2ef904aeb2d1536122ff9e45827ac8ce8b19e121"
+  },
+  "binding": {
+    "consumerId": "cafe-learning-tycoon",
+    "gameId": "cafe",
+    "version": "sunshine-qb3-rc-20261201",
+    "build": "SQ-CAFE-STUDY-CHOICE-20261210-01",
+    "entrySHA256": "e081cdb6bc7cf52c791917be1557f3b2498978b3aca2454ed1527239631cb953",
+    "consumerClosureSHA256": "978453a8440265e56f97397516273fd0c2b0a95492e958b9ae9f5c763b0c7807",
+    "entryPath": "/Cafe-Sunshine-Village/game/index.html"
+  },
+  "studentSupplyEnabled": true,
+  "rewardEligible": true,
+  "ownerPublicDeployment": false,
+  "originalSaveKeysAndNativeCodecUnchanged": true,
+  "additiveGameOwnedStudyArchive": true
+}
