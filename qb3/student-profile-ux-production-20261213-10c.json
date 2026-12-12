@@ -1,0 +1,45 @@
+{
+  "schema": "student-operating-installation/1",
+  "state": "ISSUED_EXACT_UX_CONSUMER_PENDING_COORDINATOR_HTTPS",
+  "installed": {
+    "schema": "student-sdk-installed-consumer/1",
+    "state": "BOUND_CONSUMER_INSTALLATION",
+    "supplierRoot": "https://school-quest-cplus.pages.dev/qb3-48/3.0.0-all-grades-operational.2/",
+    "gameRoot": "https://limjiseung62-lgtm.github.io/Cafe-Sunshine-Village/",
+    "providerRoots": [
+      "https://school-quest-cplus.pages.dev/student-sdk/cafe-ux-production-20261213-10c/"
+    ],
+    "scopeDigest": "d86b588f71bc0d9d6f3b48f200ce273184cc2636c65bcd6cc9ea9e6b302409e7",
+    "registryPath": "https://school-quest-cplus.pages.dev/student-sdk/cafe-ux-production-20261213-10c/issuer/cafe-result-continuation-20261213-10c/registry.json",
+    "registrySHA256": "59ea574a61a1aec226871d7addabbbcebb41477ecb0dc586d54c327ba7d5bd81",
+    "bindingPath": "https://school-quest-cplus.pages.dev/student-sdk/cafe-ux-production-20261213-10c/issuer/cafe-result-continuation-20261213-10c/binding.json",
+    "bindingSHA256": "d814e0ba094323cdb917ff9ed9fca8a91b7b57c48677e44b10c0cb566a8435e9",
+    "activationPath": "https://school-quest-cplus.pages.dev/student-sdk/cafe-ux-production-20261213-10c/issuer/cafe-result-continuation-20261213-10c/activation.json",
+    "activationSHA256": "ad2dd8b9b7e531bf15c92bfb120c65ed826c51dfb650cd05d19cc0fe2bd418db",
+    "approvalPath": "https://school-quest-cplus.pages.dev/student-sdk/cafe-ux-production-20261213-10c/issuer/cafe-result-continuation-20261213-10c/approval.json",
+    "approvalSHA256": "9861ffdf3967288de3b2eaf89b9af1f2e9352226e2085cac7cc46641dc372f2a",
+    "scopePath": "https://school-quest-cplus.pages.dev/student-sdk/cafe-ux-production-20261213-10c/issuer/cafe-result-continuation-20261213-10c/scope.json",
+    "consumerClosurePath": "https://school-quest-cplus.pages.dev/student-sdk/cafe-ux-production-20261213-10c/issuer/cafe-result-continuation-20261213-10c/consumer-closure.json",
+    "consumerClosureManifestSHA256": "4d70a19b60cf1f92b6aca703bd355f9440b5784d05ecb7eeabf9135e922ca2f8",
+    "runtimeClosurePath": "https://school-quest-cplus.pages.dev/student-sdk/cafe-ux-production-20261213-10c/issuer/cafe-result-continuation-20261213-10c/runtime-closure.json",
+    "runtimeClosureSHA256": "872e270622e0939a6bb0fd00a5246bde4bb8a78b1af24d230398c8bd07c4e13b",
+    "catalogPath": "https://school-quest-cplus.pages.dev/student-sdk/cafe-ux-production-20261213-10c/common/data/catalog.json",
+    "catalogSHA256": "659051dc5fb1fdfa34f287ebe6e53de4849d0f45fbc6fa383922841650367a48",
+    "providersPath": "https://school-quest-cplus.pages.dev/student-sdk/cafe-ux-production-20261213-10c/providers.candidate.json",
+    "providersSHA256": "75b582b5fdc358e05401b6b5a26cb7a9d8d5016d1ffb76bb02161d4680c1ad5d"
+  },
+  "binding": {
+    "consumerId": "cafe-learning-tycoon",
+    "gameId": "cafe",
+    "version": "sunshine-qb3-rc-20261201",
+    "build": "SQ-CAFE-CONTINUATION-20261213-10C-cafe",
+    "entrySHA256": "b506a5375bc18b0c24ea7b09d53c1eee11d6a0759300584f8430e0c30743b9fe",
+    "consumerClosureSHA256": "afb79dfd6b695a87befcb3223f90a1ab36ee35f32cdf464731c5cf6b07c8553b",
+    "entryPath": "/Cafe-Sunshine-Village/study-choice-uxrelease20261213-10c.html"
+  },
+  "studentSupplyEnabled": true,
+  "rewardEligible": true,
+  "ownerPublicDeployment": false,
+  "originalSaveKeysAndNativeCodecUnchanged": true,
+  "additiveGameOwnedStudyArchive": true
+}
