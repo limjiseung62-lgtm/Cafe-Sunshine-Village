@@ -1,0 +1,213 @@
+{
+  "schema": "sunshine-local-consumer-binding/1",
+  "status": "PINNED_TECHNICAL_RC_NOT_AUTHORITY",
+  "version": "sunshine-qb3-rc-20261201",
+  "build": "MASTER-SDK-MIGRATION-20261205-CANDIDATE",
+  "targetURL": "https://limjiseung62-lgtm.github.io/Cafe-Sunshine-Village/",
+  "namespace": "sunshine-village-official-v1/",
+  "studentActivation": false,
+  "manifestSHA256": "9db64afb564eb1431ef3b67071abd41dda1e8829731022922df00d117da2f8e5",
+  "publisherTrustSHA256": null,
+  "scopeDigest": null,
+  "entries": [
+    {
+      "path": "study-choice-uxrelease20261212-06.html",
+      "sha256": "478b007a9a119b8cecbfa1b872ad0f0f3fe131f15c72465264cec45b5dae1474"
+    },
+    {
+      "path": "bootstrap.studychoice20261210-cs01.mjs",
+      "sha256": "401e5bb0c8df96a8f158c58516a6710095ef728b4d56d38c593cb97f1ad490b2"
+    },
+    {
+      "path": "game-bootstrap.studychoice20261210-cs02.mjs",
+      "sha256": "56911b5052cd5256e6aff1ee4be1b0082782634bd25bf43786efbcfa9e989fa9"
+    },
+    {
+      "path": "release-config.mjs",
+      "sha256": "3e979db4af8a85426773b9f5df2c718a9afa57ee76042d3d073e84564065698b"
+    },
+    {
+      "path": "release-verifier.studychoice20261210-cs02.op20261212-06.mjs",
+      "sha256": "18a7e9b6190d6645e82e7e9ace604a641074b499945783bbe47044919fa61040"
+    },
+    {
+      "path": "growth-import.studychoice20261210-cs01.mjs",
+      "sha256": "60a14c8d561bda06025e230afffff4ccb2906fd9bfe62bf7a573eead44265a4c"
+    },
+    {
+      "path": "native-backup-bridge.mjs",
+      "sha256": "1268f68c658cb144519b7c78ba9f373d8b5427cd41f03f8a044c7541f2aeac9d"
+    },
+    {
+      "path": "storage-engine.mjs",
+      "sha256": "d28a117b4001540e57cec0d3650a8b3fd89777fc25af3ae491302a98e672caf1"
+    },
+    {
+      "path": "storage-init.mjs",
+      "sha256": "4a8c30b0751501974f772c76584a2917f6747c51ec6e64404d5cdedc3eafd72d"
+    },
+    {
+      "path": "start-over.mjs",
+      "sha256": "5d1940675dc26bd6798274f6aa8e08f2ac7651335e12f596bf3552fb47492ed0"
+    },
+    {
+      "path": "src/story-ui.mjs",
+      "sha256": "a6b7b87a9acee68539478d4d51fc88e68e2a0911028f12d998053ba20334d57d"
+    },
+    {
+      "path": "game/v30CommonEntry.js",
+      "sha256": "3cbabde932fdd91569d4dc7791546abd273f7bef98cac415b99ec4c13fce99fb"
+    },
+    {
+      "path": "game/issuedMathLocal.js",
+      "sha256": "60cf1f1db4c4a0c4427314e5ee8f90e088aea52973e8586b0cb34a336c19cdfe"
+    },
+    {
+      "path": "student-policy.mjs",
+      "sha256": "f03ea72c0dbfa3fa6c31584f6749e49b01f04b581e2270e23f1574322866483c"
+    },
+    {
+      "path": "game/studentSupplyClient.js",
+      "sha256": "5533b982041b9b3b16ae5bcd64a1573a5dc6b519a29f8d52b655ca435b0d75b8"
+    },
+    {
+      "path": "game/formalStudentBoundary.js",
+      "sha256": "fe3dfbc556b34853409464d0e9493352e809cdc635640e95dd2eb4540290e29d"
+    },
+    {
+      "path": "game/commonBankLoader.js",
+      "sha256": "ada28dffd485eb3fd2c15e3783139c2578638a976ca3fad68958033189e4e6cb"
+    },
+    {
+      "path": "game/study-choice-uxrelease20261212-06.html",
+      "sha256": "79a412301033273b60026d2cfdf2c0360c17155db6bcfe0b0c4b41b1de652fda"
+    },
+    {
+      "path": "game/student-cafe-supply.js",
+      "sha256": "c1ed4a13ee9f9ee1eb82b2051fb48043c7560f00a8ea9c67b72115455bda8337"
+    },
+    {
+      "path": "game/student-release.mjs",
+      "sha256": "3169cf67bfe0d90e4a7705c64c12b62e530a7e87e5a415b80daebbee462b1b20"
+    },
+    {
+      "path": "student-api/student-api.mjs",
+      "sha256": "a00a16c122db073b5697c724983107dd5030fcfd1df1141a288b368ac7403b84"
+    },
+    {
+      "path": "student-api/verified-session.mjs",
+      "sha256": "b9e9cc876df0c4e7b69c819931c8c54bc6f77c05d42a09d6c862c192ac0d5375"
+    },
+    {
+      "path": "game/commonCafeFlow.studychoice20261210-cs01.js",
+      "sha256": "89d2a8032a54d0ad06b47b547a57f878331cf5ca494f58121c6e0a5d2f4bbb42"
+    },
+    {
+      "path": "game/commonLearningCatalog.js",
+      "sha256": "d9231962d1fc076482e37d81834f2842be8dee8fc90ce6521fe59b0b5f03379b"
+    },
+    {
+      "path": "game/externalLaunch.studychoice20261210-cs01.js",
+      "sha256": "fbfb5907d0175f9471809f8da72030e0bfde9074bbf95b6462906a06000ec27c"
+    },
+    {
+      "path": "game/sq-learning/catalog.json",
+      "sha256": "3eb20e440eef3bb7b9a6810abc1745575c33bd04a392736bcfae4f6679226243"
+    },
+    {
+      "path": "game/sq-learning/catalog-pin.json",
+      "sha256": "1d2f165b09e3ef94229394caf953967d2679e31073af50f0bfe18eada3c353da"
+    },
+    {
+      "path": "game/sq-learning/math-g4-catalog.json",
+      "sha256": "e1435ec3c7a34f3198fdbef07e3e2baeee338f820aa94270a88d2dd094bb24f9"
+    },
+    {
+      "path": "game/sq-learning/receiver-catalog.mjs",
+      "sha256": "95f1c99b08b043107c93d948090f08c7387f33ea11bd279101972a03b4b43567"
+    },
+    {
+      "path": "game/internal-all-grades.mjs",
+      "sha256": "f55b5576edb07d19496202b1ea72a952276f09c70dc368a6f11b33dbca277a25"
+    },
+    {
+      "path": "game/commonContinuity.js",
+      "sha256": "879f1aa763d925c80cfbf4b62799615777ba2aac5ac09485d95b157d01bca9c7"
+    },
+    {
+      "path": "game/internalReadability.mjs",
+      "sha256": "d9519cd1b85628ddcc561e41744c858fffaebcfd1e122bdc8096c3b4a15db666"
+    },
+    {
+      "path": "game/internal-readability.css",
+      "sha256": "eb82a0fc737da6c6da9496ed9083852c2f7d2893dc0eba13ed0e94f839574956"
+    },
+    {
+      "path": "game/diagramImageDocuments.js",
+      "sha256": "f7ee897afc25570731c54f34fa3825770e329635e0dcf384628f924e5c2301ad"
+    },
+    {
+      "path": "game/commonSVGDisplay.js",
+      "sha256": "cf42552e2425be5317ee23cbfa72a45e4aae844f238a8214d7c2a78e809ba40b"
+    },
+    {
+      "path": "game/main.mathui20261207-c02.studychoice20261210-cs01.js",
+      "sha256": "3e4cbe9348f757be93bee0bfc9de67846f14a4482f61988677df0702b2c27298"
+    },
+    {
+      "path": "game/svg-display/runtime/display-resolver.mjs",
+      "sha256": "4fc8c522394fc62150496ad9efdaf8851b21ec00a458389c5a8c3e699cf16169"
+    },
+    {
+      "path": "game/svg-display/manifest.json",
+      "sha256": "003adc8ab5a4b52c297ed95847f2959d0b0f8a67fa244743de872ff378170cc1"
+    },
+    {
+      "path": "game/svg-display/DISPLAY-PINS.json",
+      "sha256": "5129901f659960fe9773574b7668027eb6d9f346f2954e7217a85c350fe68ba8"
+    },
+    {
+      "path": "game/study-choice.studychoice20261210-cs01.mjs",
+      "sha256": "dcb6f8b9b468a48a5ae4ebd38f5520bb7cd6b41c5fe75658c32a5ad2399da7da"
+    },
+    {
+      "path": "game/study-choice.studychoice20261210-cs01.css",
+      "sha256": "09713ab07822d3039e7f9c3c9aa28bcc271b9e48d7fe3b8ec1928291f6fe90a1"
+    },
+    {
+      "path": "game/study-transaction.studychoice20261210-cs01.mjs",
+      "sha256": "661375ee0e13ebcbfcbf0021d61993f819bea0c50a722cc1cf7f4b305b612f05"
+    },
+    {
+      "path": "game/cafe-study-choice.studychoice20261210-cs01.mjs",
+      "sha256": "c5f5a1e6bc884269d503d4c86b08934696628b9532c498a582d741581b8b5bc8"
+    },
+    {
+      "path": "game/cafe-study-archive.studychoice20261210-cs01.mjs",
+      "sha256": "1c7a8f8c5fc5f1f2f9388aed64cf46ca8fb527f832de51d8cfd042ee4b65d43d"
+    },
+    {
+      "path": "game/growthStudySwitch.studychoice20261210-cs01.js",
+      "sha256": "3b000c014a8ffca2a7256aadcdf73138943dbbeb5ac6d554437d57b70b48ff27"
+    },
+    {
+      "path": "game/commonBackup.studychoice20261210-cs01.js",
+      "sha256": "535f8bae4969e4664de39bcb6ed3612ecc29d3fe03b8c6b54921e8f9e6a70887"
+    },
+    {
+      "path": "game/modeUi.studychoice20261210-cs01.js",
+      "sha256": "16e3f5262c79a8667063b9d1abc39f5298f0370da9336045a419c089b19396e6"
+    },
+    {
+      "path": "qb3/bridge.studychoice20261210-cs02.op20261212-06.mjs",
+      "sha256": "941bd9cd30cd65b6694b640d06bc41f045b304661f24e153674ddece425041dd"
+    }
+  ],
+  "distribution": "formal-student-operating",
+  "state": "UNISSUED_CANDIDATE_BYTE_INVENTORY",
+  "operationalApprovalIssued": false,
+  "note": "Local byte inventory only. Startup additionally requires the independently issued common student SDK grant; this file grants no authority.",
+  "entryURL": "https://limjiseung62-lgtm.github.io/Cafe-Sunshine-Village/study-choice-uxrelease20261212-06.html",
+  "frameURL": "https://limjiseung62-lgtm.github.io/Cafe-Sunshine-Village/game/study-choice-uxrelease20261212-06.html",
+  "meaning": "Exact06 technical file inventory; no operating authority until original issuer profile/ROOT is verified."
+}
