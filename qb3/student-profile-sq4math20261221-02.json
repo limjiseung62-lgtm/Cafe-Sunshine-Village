@@ -1,0 +1,45 @@
+{
+  "schema": "student-operating-installation/1",
+  "state": "ISSUED_CAFE_EMPTY_CATALOG92D_PENDING_ROOT_ACTUAL",
+  "installed": {
+    "schema": "student-sdk-installed-consumer/1",
+    "state": "BOUND_CONSUMER_INSTALLATION",
+    "supplierRoot": "https://school-quest-cplus.pages.dev/qb3-48/3.0.0-all-grades-operational.2/",
+    "gameRoot": "https://limjiseung62-lgtm.github.io/Cafe-Sunshine-Village/",
+    "providerRoots": [
+      "https://school-quest-cplus.pages.dev/student-sdk/cafe-sq4math20261221-02/"
+    ],
+    "scopeDigest": "d86b588f71bc0d9d6f3b48f200ce273184cc2636c65bcd6cc9ea9e6b302409e7",
+    "registryPath": "https://school-quest-cplus.pages.dev/student-sdk/cafe-sq4math20261221-02/issuer/sq4math20261221-02/registry.json",
+    "registrySHA256": "faf1e5e85af165a7d5fcab1c4e2410be9bb5a85533e4cb0ed7b61f6b8a6c1677",
+    "bindingPath": "https://school-quest-cplus.pages.dev/student-sdk/cafe-sq4math20261221-02/issuer/sq4math20261221-02/binding.json",
+    "bindingSHA256": "8ebe9bf8e179b2b508a8e3a4c7a5f8e5e9d233e97be36679693a291be7afdd33",
+    "activationPath": "https://school-quest-cplus.pages.dev/student-sdk/cafe-sq4math20261221-02/issuer/sq4math20261221-02/activation.json",
+    "activationSHA256": "531403c6eaeacafe28a5d97bd9ff3cfa183e8a6d58288cf8eb3e0880aee7eb75",
+    "approvalPath": "https://school-quest-cplus.pages.dev/student-sdk/cafe-sq4math20261221-02/issuer/sq4math20261221-02/approval.json",
+    "approvalSHA256": "51980b1f4a0c6a14106c5132808d4d300eb8e741245ab7e5854f5a808af4990a",
+    "scopePath": "https://school-quest-cplus.pages.dev/student-sdk/cafe-sq4math20261221-02/issuer/sq4math20261221-02/scope.json",
+    "consumerClosurePath": "https://school-quest-cplus.pages.dev/student-sdk/cafe-sq4math20261221-02/issuer/sq4math20261221-02/consumer-closure.json",
+    "consumerClosureManifestSHA256": "58c81d289df0b6e388a86a25b5ff6caada38375e670808a70d0d715339461a29",
+    "runtimeClosurePath": "https://school-quest-cplus.pages.dev/student-sdk/cafe-sq4math20261221-02/issuer/sq4math20261221-02/runtime-closure.json",
+    "runtimeClosureSHA256": "3b14d355da6659452d9e51468e4de6ccaad5afaf9351c845c6a568b4f0c352ac",
+    "catalogPath": "https://school-quest-cplus.pages.dev/student-sdk/cafe-sq4math20261221-02/common/data/catalog.json",
+    "catalogSHA256": "659051dc5fb1fdfa34f287ebe6e53de4849d0f45fbc6fa383922841650367a48",
+    "providersPath": "https://school-quest-cplus.pages.dev/student-sdk/cafe-sq4math20261221-02/providers.candidate.json",
+    "providersSHA256": "ec66827fc57a8a315c5eec554a21e32ddbfd428e773cec7379d60bf146df3182"
+  },
+  "binding": {
+    "consumerId": "cafe-learning-tycoon",
+    "gameId": "cafe",
+    "version": "sunshine-qb3-rc-20261201",
+    "build": "SQ4-MATH-sq4math20261221-02-cafe",
+    "entrySHA256": "38aad7dddb9262a9356f88e7ca2979c9b83246be165f1f2e2b376ce95fb8010d",
+    "consumerClosureSHA256": "258c41eee387c0f57432771eeb137a0a144ee933c29852fe2055807cd91c43e8",
+    "entryPath": "/Cafe-Sunshine-Village/study-choice-sq4math20261221-02.html"
+  },
+  "studentSupplyEnabled": true,
+  "rewardEligible": true,
+  "ownerPublicDeployment": false,
+  "originalSaveKeysAndNativeCodecUnchanged": true,
+  "additiveGameOwnedStudyArchive": true
+}
