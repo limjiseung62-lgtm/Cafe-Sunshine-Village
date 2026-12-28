@@ -1,3 +1,5 @@
+import { newNeighborSupport, grantNeighborSupport } from './neighborSupport.js';
+import { expansionStages } from './megaExpansion.js';
 import { newSpecializationStages } from './renewalSpecializationState.js';
 import { adoptFinalGrowth, operatingSeatContract } from './finalGrowth.js';
 import { menuDefinitions } from './data.js';
@@ -44,6 +46,8 @@ export function createRenewalGrowthSave(now = new Date().toISOString()) {
     s.mega.finalGrowth.inheritedOperatingSeats = 0;
     s.unlockedMenuIds = menuDefinitions.filter(m => m.unlockCafeLevel === 1).map(m => m.menuId);
     s.menuLevels = Object.fromEntries(s.unlockedMenuIds.map(id => [id, 1]));
+    s.mega.finalGrowth.renewal.neighborSupport = newNeighborSupport(expansionStages[1].cost);
+    grantNeighborSupport(s, 'opening');
     if (!validateGrowthSave(s))
         throw Error('신규 리뉴얼 카페 검증 실패');
     return s;

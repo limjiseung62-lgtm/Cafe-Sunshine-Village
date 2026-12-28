@@ -1,3 +1,5 @@
+import { longGrowthStates as states } from './longGrowthStateLink.js';
+export { longStateFor } from './longGrowthStateLink.js';
 import { grantRenewalReward } from './renewalRewards.js';
 import { unlocked } from './progressiveFeatures.js';
 import { downloadShowcase } from './cafeShowcase.js';
@@ -12,10 +14,9 @@ import { createLongGrowth, offerBoard, selectBoard, pollBoard, observeVisitors, 
 import { allBoardCatalog as boardCatalog, allDecorationCatalog as decorationCatalog, decorSlots } from './longGrowthConfig.js';
 import { escapeText as esc } from './questionRenderer.js';
 import { customerPoseArt, selectCustomerPose } from './customerPoses.js';
-const prepared = new WeakMap(), states = new WeakMap();
+const prepared = new WeakMap();
 let active = null, save = () => { }, currentBusiness = '';
 let lastProjection = '', lastLevel = 0, notice = '', noticeStamp = '', noticeUntil = 0;
-export const longStateFor = (g) => states.get(g);
 export function prepareLongState(g, state) { prepared.set(g, state); }
 export function chooseLongMission(base, pool) { const state = structuredClone(base.longTerm ?? createLongGrowth()), id = crypto.randomUUID(), first = pool[0]; const previous = base.campaign?.studies[first.packId]; const b = offerBoard(state, id, base.cafeLevel, new Set(pool.map(q => q.skillId)).size, !!previous && Object.values(previous.progress.questions).some(q => q.priority > 0), base.specialization?.selected); return new Promise(resolve => { const dialog = document.createElement('section'); dialog.className = 'mode-confirm long-dialog'; dialog.setAttribute('role', 'dialog'); dialog.setAttribute('aria-label', '오늘의 미션 선택'); dialog.innerHTML = '<div><p class="eyebrow">새로운 15분의 작은 목표</p><button id="cancel-board" class="secondary">학습 선택으로 돌아가기</button><h2>오늘은 무엇을 해 볼까요?</h2><p>선택한 미션은 영업에서 진행돼요. 실패 벌금은 없어요.</p><div class="mission-options">' + b.offered.map(id => { const original = boardCatalog.find(m => m.id === id), m = base.growthBranch && id === 'bakery' ? { ...original, name: '구석구석 따뜻하게', description: '대표 좌석 네 곳에도 음식을 가져다줘요.' } : original; return '<button class="mission-choice" data-board="' + id + '"><span>' + ({ learning: '학습', review: '복습', operations: '카페 운영', visitors: '손님', events: '특별 이벤트' }[m.kind]) + '</span><strong>' + m.name + '</strong><p>' + m.description + '</p><small>보상 · ' + decorationCatalog.find(d => d.id === m.reward).name + ' / 기념 칭호</small></button>'; }).join('') + '</div><p class="hint">이미 가진 장식은 중복 지급하지 않아요. 15분 완주와 학습 활동 조건을 채우면 미션 성장 지원금을 받아요. 미션 종류별 지원금은 같아요. 미션을 달성하면 새 가구도 열려요.</p></div>'; document.body.append(dialog); dialog.querySelector('#cancel-board').onclick = () => { dialog.remove(); resolve(null); }; dialog.querySelectorAll('[data-board]').forEach(button => button.onclick = () => { const rate = previous?.attempted ? previous.correct / previous.attempted : .7; selectBoard(state, id, button.dataset.board, base.cafeLevel, rate); dialog.remove(); resolve({ id, state }); }); }); }
 export function beginLongGrowth(g, base, businessId, onSave) { document.getElementById('progressive-unlock')?.remove(); document.getElementById('collected-decor')?.remove(); document.getElementById('long-tools')?.remove(); document.getElementById('collection-panel')?.remove(); if (g.mode !== 'CAFE_GROWTH' || !unlocked(g, 'missions')) {

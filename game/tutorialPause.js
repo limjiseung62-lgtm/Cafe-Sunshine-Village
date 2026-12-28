@@ -2,12 +2,12 @@ import { validRenewalTutorials } from './renewalTutorialState.js';
 export const newTutorialPause = () => ({ version: 1, segments: [] });
 export function validTutorialPause(v) { try {
     const p = v, finite = (n) => Number.isSafeInteger(n) && n >= 0;
-    return p.version === 1 && (p.progress === undefined || validRenewalTutorials(p.progress)) && Array.isArray(p.segments) && p.segments.length <= 256 && p.segments.every((s, i) => finite(s.start) && finite(s.end) && s.end >= s.start && (!i || s.start >= p.segments[i - 1].end)) && (!p.active || finite(p.active.start) && p.active.start >= (p.segments.at(-1)?.end ?? 0) && Array.isArray(p.active.reasons) && p.active.reasons.length > 0 && p.active.reasons.length <= 12 && new Set(p.active.reasons).size === p.active.reasons.length && p.active.reasons.every(r => /^(tutorial-(1|3|5|6|9|11|13|14|16|20|23|30)|interior-edit)$/.test(r))) && Object.keys(p).every(k => ['version', 'progress', 'segments', 'active'].includes(k));
+    return p.version === 1 && (p.progress === undefined || validRenewalTutorials(p.progress)) && Array.isArray(p.segments) && p.segments.length <= 256 && p.segments.every((s, i) => finite(s.start) && finite(s.end) && s.end >= s.start && (!i || s.start >= p.segments[i - 1].end)) && (!p.active || finite(p.active.start) && p.active.start >= (p.segments.at(-1)?.end ?? 0) && Array.isArray(p.active.reasons) && p.active.reasons.length > 0 && p.active.reasons.length <= 12 && new Set(p.active.reasons).size === p.active.reasons.length && p.active.reasons.every(r => /^(tutorial-(1|3|5|6|9|11|13|14|16|20|23|30)|interior-edit|neighbor-support)$/.test(r))) && Object.keys(p).every(k => ['version', 'progress', 'segments', 'active'].includes(k));
 }
 catch {
     return false;
 } }
-export function beginTutorialPause(p, reason, now = Date.now()) { if (!/^(tutorial-(1|3|5|6|9|11|13|14|16|20|23|30)|interior-edit)$/.test(reason) || p.segments.length >= 256)
+export function beginTutorialPause(p, reason, now = Date.now()) { if (!/^(tutorial-(1|3|5|6|9|11|13|14|16|20|23|30)|interior-edit|neighbor-support)$/.test(reason) || p.segments.length >= 256)
     return false; now = Math.max(Math.floor(now), p.segments.at(-1)?.end ?? 0); if (p.active) {
     if (!p.active.reasons.includes(reason))
         p.active.reasons.push(reason);

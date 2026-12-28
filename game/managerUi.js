@@ -1,3 +1,4 @@
+import { pendingNeighborScene, showNeighborScene } from './neighborSupportUi.js';
 import { createGrowthSession } from './sessionFactory.js';
 import { GrowthSessionController as ManagerController } from './growthSession.js';
 import { openActionManager } from './managerActionUi.js';
@@ -8,13 +9,13 @@ import { talkManager } from './managerActor.js';
 import { ensureGrowthWriteLock } from './growthWriteLock.js';
 import { liveManagementOpen } from './liveManagement.js';
 function syncManagerRun(save) { const run = save.campaign?.run; if (run && !run.closed && run.cafe.mega && save.mega)
-    run.cafe.mega.manager = structuredClone(save.mega.manager); return save; }
+    {run.cafe.mega.manager = structuredClone(save.mega.manager);const support=save.mega.finalGrowth?.renewal?.neighborSupport;if(support&&run.cafe.mega.finalGrowth?.renewal)run.cafe.mega.finalGrowth.renewal.neighborSupport=structuredClone(support)} return save; }
 const portrait = (row) => { const frame = managerFrames[row][0], top = frame.box[1], height = frame.box[3]; return '<div class="manager-portrait" style="aspect-ratio:192/' + height + '" aria-hidden="true"><img loading="lazy" src="assets/art/managers/companion-atlas.png" alt="" style="top:-' + top / height * 100 + '%;height:' + 1024 / height * 100 + '%"></div>'; };
 const modalOpen = () => [...document.querySelectorAll('dialog[open],[role="dialog"]')].some(el => !el.hidden && el.getClientRects().length > 0);
 let session = null;
 function dialog(title) { const d = document.createElement('dialog'); d.className = 'manager-dialog'; d.setAttribute('aria-label', title); d.tabIndex = -1; document.body.append(d); return d; }
 async function recruitment(port) {
-    if (document.querySelector('.manager-dialog'))
+    if (document.querySelector('.manager-dialog,.neighbor-event,.neighbor-save-blocker,.neighbor-save-pending'))
         return;
     if (!await ensureGrowthWriteLock()) {
         let p = document.getElementById('manager-access-note');
@@ -27,11 +28,17 @@ async function recruitment(port) {
         p.textContent = '다른 창에서 카페를 운영 중이에요. 그 창을 닫은 뒤 매니저 선택을 다시 눌러 주세요.';
         return;
     }
-    if (document.querySelector('.manager-dialog'))
+    if (document.querySelector('.manager-dialog,.neighbor-event,.neighbor-save-blocker,.neighbor-save-pending'))
         return;
     const expected = port.read(), copy = structuredClone(expected), m = copy.mega?.manager;
     if (!m || !['pending', 'deferred'].includes(m.status))
         return;
+    if(!port.game && copy.mega?.finalGrowth?.renewal?.neighborSupport){
+        const temporary=createGrowthSession(copy),next=pendingNeighborScene(temporary);
+        if(next){let expectedIntro=expected;const flushIntro=()=>{const updated=structuredClone(expectedIntro);updated.mega.finalGrowth.renewal.neighborSupport=structuredClone(temporary.mega.finalGrowth.renewal.neighborSupport);const result=port.commit(updated,expectedIntro);if(result.ok)expectedIntro=structuredClone(updated);return result.ok};
+            if(showNeighborScene(temporary,flushIntro,next.id,false,()=>void recruitment(port)))return;
+        }
+    }
     const first = !m.introduced;
     m.introduced = true;
     const written = port.commit(copy, expected);
@@ -61,7 +68,7 @@ async function recruitment(port) {
     d.focus({ preventScroll: true });
     d.scrollTop = 0;
 }
-function adviceDialog(port) { const g = port.game, id = port.read().mega?.manager?.selected; if (!g || !id || document.querySelector('.manager-dialog'))
+function adviceDialog(port) { const g = port.game, id = port.read().mega?.manager?.selected; if (!g || !id || document.querySelector('.manager-dialog,.neighbor-event,.neighbor-save-blocker,.neighbor-save-pending'))
     return; const v = managerById(id), list = managerAdvice(g, port.read()); talkManager(g); document.dispatchEvent(new CustomEvent('cafe-manager-focus')); const d = dialog(v.name + ' 매니저의 조언'); d.innerHTML = '<header><h2>' + v.name + (id === 'hajun' ? '과' : '와') + ' 카페 이야기</h2><p>' + v.field + ' · 사장님의 선택을 함께 고민해요.</p></header><div class="manager-advice-profile">' + portrait(v.row) + '<p>카페 Lv.' + g.cafeLevel + ' · 보유 ' + g.money.toLocaleString() + '원<br>직원 ' + g.service.paid.length + '명 · 실제 좌석 ' + (g.serviceSpace?.seats.length ?? 0) + '개</p></div><div class="manager-advice-list">' + list.map(a => '<article><h3>' + a.title + '</h3><p>' + a.text + '</p>' + (a.action !== 'none' ? '<button data-action="' + a.action + '">' + ({ stock: '음식 만들기', staff: '직원 화면 열기', shop: '매장 관리 열기', expansion: '증축 화면 살펴보기', recovery: '직원 위치 복구하기', research: '연구소 살펴보기', village: '마을 살펴보기', none: '' }[a.action]) + '</button>' : '') + '</article>').join('') + '</div><button data-close>카페로 돌아가기</button>'; d.querySelector('[data-close]').addEventListener('click', () => d.remove()); d.addEventListener('cancel', e => { e.preventDefault(); d.remove(); }); d.querySelectorAll('[data-action]').forEach(b => b.onclick = () => { d.remove(); const action = b.dataset.action; if (action === 'stock')
     document.getElementById('make')?.click();
 else if (action === 'recovery')
@@ -94,6 +101,8 @@ export function pollManagerSession(g) { const s = session; if (!s || s.g !== g |
     }
 } s.button.textContent = m.selected ? managerById(m.selected).name + ' · ' + (s.hint && s.hint.until > Date.now() ? s.hint.text : '매니저와 대화') : '매니저 선택 이어하기'; if ((modalOpen() || document.querySelector('#problem-panel:not([hidden])')) || liveManagementOpen)
     return; if (['pending', 'deferred'].includes(m.status) && !m.introduced) {
+    const event = pendingNeighborScene(g);
+    if(event && showNeighborScene(g,()=>s.c.save().ok,event.id)) return;
     recruitment(port);
     return;
 } if (m.selected) {

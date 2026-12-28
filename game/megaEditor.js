@@ -1,3 +1,5 @@
+import { placementComfort } from './interiorSpacing.js';
+import { placementSamples } from './interiorPlacementSamples.js';
 import { rewardSetupAction } from './renewalRewardUi.js';
 import { renewalMigrationAction } from './renewalMigrationUi.js';
 import { appearanceAction } from './renewalAppearance.js';
@@ -116,20 +118,15 @@ export async function openMegaEditor(repo, initial, close) {
             render(); });
         dialog.querySelector('#mega-furniture').onchange = e => { const t = draft.tables.find(t => t.id === selected); if (t)
             change(() => t.furnitureId = e.target.value || t.furnitureId); };
-        const find = async () => { const token = ++generation; spots = []; message = '가능한 위치와 통로를 검사하고 있어요…'; const status = dialog.querySelector('.mega-edit-status'); status.textContent = message; const a = item(); for (let y = (a && 'wall' in a && a.wall ? 0 : 1.5); y < h - .5; y += 1) {
-            for (let x = 2.5; x < w - .5; x += 1) {
+        const find = async () => { const token = ++generation; spots = []; message = '가능한 위치와 통로를 검사하고 있어요…'; const status = dialog.querySelector('.mega-edit-status'); status.textContent = message; const a = item(); for (const point of placementSamples(draft, { x: w / 2, y: h / 2 })) { const x = point.x, y = a && 'wall' in a && a.wall ? 0 : point.y;
                 if (token !== generation || !dialog.isConnected)
                     return;
                 const candidate = structuredClone(draft), q = [...candidate.tables, ...candidate.decor].find(q => q.id === selected);
                 q.x = x;
                 q.y = 'wall' in q && q.wall ? 0 : y;
-                if (!validateMegaPlan(candidate).length)
+                if (!validateMegaPlan(candidate).length && placementComfort(candidate, selected).recommended && !spots.some(p => p.x === x && p.y === q.y))
                     spots.push({ x, y: q.y });
-                if (spots.length === 16)
-                    break;
-            }
-            if (spots.length === 16)
-                break;
+                if (spots.length === 16) break;
             await new Promise(resolve => setTimeout(resolve, 0));
         } message = spots.length ? '놓을 수 있는 추천 자리 ' + spots.length + '곳을 찾았어요.' : '추천 자리가 없어요. 다른 가구를 확인해 주세요.'; status.textContent = message; paint(); };
         bind('mega-spots', () => { void find(); });

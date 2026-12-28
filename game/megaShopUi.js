@@ -1,3 +1,5 @@
+import { placementComfort } from './interiorSpacing.js';
+import { placementSamples } from './interiorPlacementSamples.js';
 import { openTouchInterior } from './touchInteriorUi.js';
 import { megaOperatingGrade } from './megaOperations.js';
 import { megaZones } from './megaZones.js';
@@ -170,8 +172,7 @@ export async function openLegacyInteriorEditor(repo, refresh, initial) {
         message = '의자 통로가 열리는 빈 자리가 없어요. 테이블 위치를 옮겨 주세요.';
         render();
         return;
-    } const generation = ++token; spots = []; message = '통로까지 검사하고 있어요…'; dialog.querySelector('[role=status]').textContent = message; const [w, h] = megaDimensions[draft.level - 1]; for (let y = viewCenter ? Math.max(1.5, Math.floor(viewCenter.y - 6) + .5) : 1.5; y < (viewCenter ? Math.min(h - .5, viewCenter.y + 6) : h - .5); y += 1) {
-        for (let x = viewCenter ? Math.max(2.5, Math.floor(viewCenter.x - 7) + .5) : 2.5; x < (viewCenter ? Math.min(w - .5, viewCenter.x + 7) : w - .5); x += 1) {
+    } const generation = ++token; spots = []; message = '통로까지 검사하고 있어요…'; dialog.querySelector('[role=status]').textContent = message; const [w, h] = megaDimensions[draft.level - 1]; for (const { x, y } of placementSamples(draft, viewCenter ?? { x: w / 2, y: h / 2 })) {
             if (Math.floor(x) % 4 === 0)
                 await new Promise(r => setTimeout(r, 0));
             if (generation !== token)
@@ -212,13 +213,9 @@ export async function openLegacyInteriorEditor(repo, refresh, initial) {
                 future.chairs = Array.from({ length: Math.max(1, count) }, (_, slot) => ({ id: 'probe-' + slot, slot }));
             }
             const sy = c.decor.find(d => d.id === selected)?.wall ? 0 : y;
-            if (!validateMegaPlan(check).length && !spots.some(p => p.x === x && p.y === sy))
+            if (!validateMegaPlan(check).length && placementComfort(check, selected).recommended && !spots.some(p => p.x === x && p.y === sy))
                 spots.push({ x, y: sy });
-            if (spots.length === 16)
-                break;
-        }
-        if (spots.length === 16)
-            break;
+            if (spots.length === 16) break;
         await new Promise(r => setTimeout(r, 0));
     } if (generation !== token)
         return; message = '동선이 연결되는 추천 자리 ' + spots.length + '곳'; dialog.querySelector('[role=status]').textContent = message; repaint(); };

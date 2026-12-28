@@ -1,6 +1,6 @@
 import { supplyLayoutChangeError } from './finalSupply.js';
 import { validInteriorSale } from './interiorCommerce.js';
-import { longStateFor } from './longGrowthUi.js';
+import { longStateFor } from './longGrowthStateLink.js';
 import { createLongGrowth } from './longGrowth.js';
 import { inventorySku } from './megaInventory.js';
 import { guestPose } from './spatial.js';
