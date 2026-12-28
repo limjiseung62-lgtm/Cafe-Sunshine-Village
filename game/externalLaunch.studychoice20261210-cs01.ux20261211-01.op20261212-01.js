@@ -1,4 +1,4 @@
-import{providerForScope}from'https://school-quest-cplus.pages.dev/student-sdk/master-completion-01-candidate/common/src/provider-launch.mjs';
+import{providerForScope}from'https://school-quest-cplus.pages.dev/student-sdk/cafe-sq4math20261221-03/common/src/provider-launch.mjs';
 // @ts-nocheck
 import { QB3_CONTINUITY_PIN, INSTALLED_CONTINUITY_PIN } from './commonContinuity.js';
 import { isQB3Launch,mathProviderForScope,knownMathManifest } from '../qb3/bridge.mjs';
