@@ -1,3 +1,7 @@
+import{releaseA03,a03Diagnostics}from './villageA03.js';
+import{releaseA02,a02Diagnostics}from './villageZoneTexturesA02.js';
+import{a01Layers,a01Candidate,paintA01Street,paintA01Back,maskA01Floor,paintA01Front,releaseA01,a01Diagnostics}from './villageLayersA01.js';
+import { villageBackdropBounds, villageBackdropTheme, villageBackdropImage, paintVillageBackdrop, releaseVillageBackdrops } from './villageBackdrop.js';
 import { studioSeatedLift } from './renewalFurnitureGeometry.js';
 import { paintStudioFurniture } from './megaArt.js';
 import { paintRenewalFinishes } from './renewalFacilityArt.js';
@@ -70,6 +74,8 @@ export class MegaView {
     drag = null;
     floor = null;
     floorKey = '';
+    villageBackdrop = null;
+    villageBackdropKey = '';
     walls = null;
     wallKey = '';
     wallEpoch = 0;
@@ -82,14 +88,14 @@ export class MegaView {
     staticKey = '';
     staticObjects = [];
     cpu = [];
-    onArt = (event) => { const file = event.detail?.file; if (!file)
+    onArt = (event) => { const file = event.detail?.file;if(file?.includes('village-a02/'))this.floorKey=''; if(!file || file.includes('village-world/'))this.villageBackdropKey=''; if (!file)
         this.floorKey = ''; if (!file || file.includes('mega-v30b/environment') || file.includes('renewal-v31')) {
         this.wallEpoch++;
         if (file?.includes('renewal-v31'))
             this.floorKey = '';
     } ; this.staticKey = ''; };
     onVisibility = () => { this.last = 0; this.pacer.reset(); };
-    get retainedResources() { return { game: !!this.game, scene: !!this.scene, canvasPixels: this.canvas ? this.canvas.width * this.canvas.height : 0, floorPixels: this.floor ? this.floor.width * this.floor.height : 0, staticObjects: this.staticObjects.length, intervals: this.intervals.length, cpuSamples: this.cpu.length }; }
+    get retainedResources() { return { a01:a01Diagnostics(),a02:a02Diagnostics(),a03:a03Diagnostics(),game: !!this.game, scene: !!this.scene, canvasPixels: this.canvas ? this.canvas.width * this.canvas.height : 0, wallPixels:this.walls?this.walls.width*this.walls.height:0, floorPixels: this.floor ? this.floor.width * this.floor.height : 0, backdropPixels:this.villageBackdrop?this.villageBackdrop.width*this.villageBackdrop.height:0, staticObjects: this.staticObjects.length, intervals: this.intervals.length, cpuSamples: this.cpu.length }; }
     setReviewScale(scale) { this.reviewScale = scale; if (scale !== null) {
         this.zoom = scale;
         this.target = scale;
@@ -117,7 +123,7 @@ export class MegaView {
             room.classList.add('mega-room');
             const host = document.createElement('div');
             host.className = 'mega-host';
-            host.innerHTML = '<div class="mega-toolbar"><button data-camera="out" aria-label="카페 축소">−</button><button data-camera="in" aria-label="카페 확대">＋</button><button data-camera="fit">전체 보기</button><button data-camera="work">운영 보기</button><button data-camera="paths">동선 보기</button><select aria-label="운영 구역 보기" data-zone style="min-height:44px;font:inherit"><option value="">전체 구역</option></select><span class="mega-size"></span></div><canvas tabindex="0" aria-label="실제 운영 중인 2.5D 카페. 화살표로 카메라 이동, 더하기 빼기로 확대 축소"></canvas><p class="mega-notice" role="status"></p><div class="mega-orders"></div><details class="mega-diagnostics"><summary>공간·성능 검수</summary><output></output></details>';
+            host.innerHTML = '<div class="mega-toolbar"><button data-camera="out" aria-label="카페 축소">−</button><button data-camera="in" aria-label="카페 확대">＋</button><button data-camera="fit">전체 보기</button><button data-camera="work">운영 보기</button><button data-camera="paths">동선 보기</button><select aria-label="운영 구역 보기" data-zone style="min-height:44px;font:inherit"><option value="">전체 구역</option></select><button data-zone-finish hidden>구역 꾸미기</button><span class="mega-size"></span></div><canvas tabindex="0" aria-label="실제 운영 중인 2.5D 카페. 화살표로 카메라 이동, 더하기 빼기로 확대 축소"></canvas><p class="mega-notice" role="status"></p><div class="mega-orders"></div><details class="mega-diagnostics"><summary>공간·성능 검수</summary><output></output></details>';
             room.append(host);
             this.host = host;
             document.addEventListener('mega-art-ready', this.onArt);
@@ -135,7 +141,8 @@ export class MegaView {
             else
                 this.target = Math.max(this.fitScale, Math.min(4, this.target * (id === 'in' ? 1.25 : .8))); this.paint(); });
             const zoneSelect = host.querySelector('[data-zone]');
-            zoneSelect.onchange = () => { const p = this.scene?.space.megaPlan, z = p && megaZones(p).find(z => z.id === zoneSelect.value); if (z) {
+            host.querySelector('[data-zone-finish]').onclick=()=>document.dispatchEvent(new CustomEvent('cafe-zone-finish',{detail:{zone:zoneSelect.value}}));
+            zoneSelect.onchange = () => { host.querySelector('[data-zone-finish]').hidden=!zoneSelect.value || !g.mega?.finalGrowth?.renewal; const p = this.scene?.space.megaPlan, z = p && megaZones(p).find(z => z.id === zoneSelect.value); if (z) {
                 this.center = iso({ x: z.x + z.w / 2, y: z.y + z.h / 2 });
                 this.target = Math.max(this.fitScale, Math.min(2, this.width / ((z.w + z.h) * 24 + 100), this.height / ((z.w + z.h) * 12 + 100)));
                 this.clamp();
@@ -191,11 +198,11 @@ export class MegaView {
             this.fit();
     } }
     calculateFit() { if (!this.game)
-        return; const [w, h] = megaDimensions[(this.scene?.space.megaPlan?.level ?? this.game.cafeLevel) - 1]; this.fitScale = Math.min(this.width / ((w + h) * 24 + 64), this.height / ((w + h) * 12 + 145)); }
+        return; const [w, h] = megaDimensions[(this.scene?.space.megaPlan?.level ?? this.game.cafeLevel) - 1]; const b=villageBackdropBounds(this.scene?.space.megaPlan??{level:this.game.cafeLevel},[w,h]); this.fitScale=Math.min(this.width/(b.w+16),this.height/(b.h+16)); }
     fit() { if (!this.game)
-        return; this.calculateFit(); const [w, h] = megaDimensions[(this.scene?.space.megaPlan?.level ?? this.game.cafeLevel) - 1]; this.center = { x: (w - h) * 12, y: (w + h) * 6 - 25 }; this.target = this.fitScale; }
+        return; this.calculateFit(); const [w, h] = megaDimensions[(this.scene?.space.megaPlan?.level ?? this.game.cafeLevel) - 1]; const b=villageBackdropBounds(this.scene?.space.megaPlan??{level:this.game.cafeLevel},[w,h]);this.center={x:b.x+b.w/2,y:b.y+b.h/2}; this.target = this.fitScale; }
     clamp() { if (!this.game)
-        return; const [w, h] = megaDimensions[(this.scene?.space.megaPlan?.level ?? this.game.cafeLevel) - 1], minX = -h * 24 - 20, maxX = w * 24 + 20, minY = -105, maxY = (w + h) * 12 + 20; const axis = (v, min, max, half) => max - min <= half * 2 ? (min + max) / 2 : Math.max(min + half, Math.min(max - half, v)); this.center.x = axis(this.center.x, minX, maxX, this.width / 2 / this.target); this.center.y = axis(this.center.y, minY, maxY, this.height / 2 / this.target); }
+        return; const [w, h] = megaDimensions[(this.scene?.space.megaPlan?.level ?? this.game.cafeLevel) - 1], bounds=villageBackdropBounds(this.scene?.space.megaPlan??{level:this.game.cafeLevel},[w,h]), minX=bounds.x,maxX=bounds.x+bounds.w,minY=bounds.y,maxY=bounds.y+bounds.h; const axis = (v, min, max, half) => max - min <= half * 2 ? (min + max) / 2 : Math.max(min + half, Math.min(max - half, v)); this.center.x = axis(this.center.x, minX, maxX, this.width / 2 / this.target); this.center.y = axis(this.center.y, minY, maxY, this.height / 2 / this.target); }
     paint(frameTime = performance.now()) {
         const g = this.game, s = this.scene, c = this.canvas?.getContext('2d');
         if (!g || !s?.space.megaPlan || !c || !this.canvas)
@@ -227,10 +234,15 @@ export class MegaView {
         c.setTransform(dpr, 0, 0, dpr, 0, 0);
         c.fillStyle = '#f6efdc';
         c.fillRect(0, 0, this.width, this.height);
+        const layeredVillage=a01Layers(p,appearanceFor(g)),layerCandidate=a01Candidate(p,appearanceFor(g));if(layeredVillage)paintA01Street(c,this.width,this.height);
         c.translate(this.width / 2, this.height / 2);
         c.scale(this.zoom, this.zoom);
         c.translate(-this.center.x, -this.center.y);
-        const appearance = appearanceFor(g), floorKey = JSON.stringify([p, appearance?.selected, g.mega?.finalGrowth?.renewal?.facilities]);
+        const backdropAppearance=appearanceFor(g), backdropTheme=villageBackdropTheme(backdropAppearance), backdropImg=layerCandidate?null:villageBackdropImage(backdropTheme), backdropBounds=villageBackdropBounds(p,megaDimensions[p.level-1]), backdropKey=p.level+'/'+backdropTheme;
+        if(backdropImg && this.villageBackdropKey!==backdropKey){this.villageBackdrop??=document.createElement('canvas');const scale=Math.min(1.5,2048/backdropBounds.w);this.villageBackdrop.width=Math.ceil(backdropBounds.w*scale);this.villageBackdrop.height=Math.ceil(backdropBounds.h*scale);const bc=this.villageBackdrop.getContext('2d');bc.scale(scale,scale);bc.translate(-backdropBounds.x,-backdropBounds.y);paintVillageBackdrop(bc,p,backdropImg,megaDimensions[p.level-1]);this.villageBackdropKey=backdropKey}
+        if(!layerCandidate&&this.villageBackdrop)c.drawImage(this.villageBackdrop,backdropBounds.x,backdropBounds.y,backdropBounds.w,backdropBounds.h);
+        if(layeredVillage){if(this.villageBackdropKey!=='a01/'+layeredVillage.key){if(this.villageBackdrop){this.villageBackdrop.width=0;this.villageBackdrop.height=0;this.villageBackdrop=null;}releaseVillageBackdrops();this.villageBackdropKey='a01/'+layeredVillage.key;}paintA01Back(c,layeredVillage,p,appearanceFor(g));}
+        const appearance = appearanceFor(g), floorKey = JSON.stringify([layeredVillage?.key??(layerCandidate?'pending-a01':'fallback'),p, appearance?.selected, g.mega?.finalGrowth?.renewal?.facilities, g.mega?.finalGrowth?.renewal?.zoneFinishes]);
         const [w, h] = megaDimensions[p.level - 1], floorW = (w + h) * 24 + 100, floorH = (w + h) * 12 + 155;
         if (floorKey !== this.floorKey) {
             this.floor = document.createElement('canvas');
@@ -241,7 +253,7 @@ export class MegaView {
             fc.scale(cacheScale, cacheScale);
             fc.translate(h * 24 + 50, 105);
             const floorStart = performance.now();
-            renderPhase('floor-raster', () => { paintMegaFloor(fc, p, true, false, appearance); paintRenewalFinishes(fc, p, g.mega?.finalGrowth?.renewal?.facilities); });
+            renderPhase('floor-raster', () => { paintMegaFloor(fc, p, true, false, appearance, g.mega?.finalGrowth?.renewal?.zoneFinishes); paintRenewalFinishes(fc, p, g.mega?.finalGrowth?.renewal?.facilities);if(layeredVillage)maskA01Floor(fc,layeredVillage); });
             megaArtMetrics.floorMaxMs = Math.max(megaArtMetrics.floorMaxMs, performance.now() - floorStart);
             this.floorKey = floorKey;
         }
@@ -255,7 +267,7 @@ export class MegaView {
             const wc = this.walls.getContext('2d');
             wc.scale(cacheScale, cacheScale);
             wc.translate(h * 24 + 50, 105);
-            renderPhase('wall-raster', () => paintArtWalls(wc, p, true, appearance));
+            renderPhase('wall-raster', () => {if(!layerCandidate)paintArtWalls(wc, p, true, appearance)});
             this.wallKey = wallKey;
         }
         renderPhase('wall-blit', () => c.drawImage(this.walls, -h * 24 - 50, -105, floorW, floorH));
@@ -413,6 +425,7 @@ export class MegaView {
         this.actors.retain(new Set([...g.guests.map(x => 'g' + x.id), ...g.service.workers.map(x => 'w' + x.staffId)]));
         for (const o of objects.sort((a, b) => a.depth - b.depth))
             o.draw();
+        if(layeredVillage)paintA01Front(c,layeredVillage,p);
         this.cpu.push(performance.now() - now);
         if (this.cpu.length > 6000)
             this.cpu.shift();
@@ -467,7 +480,7 @@ export class MegaView {
     } this.actors.clear(); this.pacer.reset(); document.removeEventListener('mega-art-ready', this.onArt); document.removeEventListener('cafe-manager-focus', this.onManagerFocus); document.removeEventListener('visibilitychange', this.onVisibility); this.staticKey = ''; this.staticObjects = []; this.observer?.disconnect(); this.observer = null; if (this.room) {
         delete this.room.dataset.mega;
         this.room.classList.remove('mega-room');
-    } if (this.floor) {
+    } if(this.villageBackdrop){this.villageBackdrop.width=0;this.villageBackdrop.height=0;this.villageBackdrop=null}this.villageBackdropKey='';releaseVillageBackdrops();releaseA01();releaseA02();releaseA03(); if (this.floor) {
         this.floor.width = 0;
         this.floor.height = 0;
     } this.floor = null; if (this.walls) {

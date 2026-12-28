@@ -1,3 +1,5 @@
+import { villageBackdropImage, villageBackdropTheme } from './villageBackdrop.js';
+import { paintVillageFloor } from './villageRemodelFloor.js';
 import { studioItem } from './renewalFurnitureCatalog.js';
 import { renewalFurnitureFrames } from './renewalFurnitureFrames.js';
 import { architecturePalette, paintArchitectureWalls } from './renewalArchitectureArt.js';
@@ -63,51 +65,17 @@ export function environmentPlacements(p) { const result = []; for (const [fIndex
     const z = megaZones(p).find(z => f.x >= z.x && f.x < z.x + z.w && f.y >= z.y && f.y < z.y + z.h), id = ['kitchen', 'bakery'].includes(z?.id ?? '') ? ['oven', 'prep', 'pastry', 'coffee-sage'][i % 4] : z?.id === 'dessert' ? 'pastry' : z?.id === 'vip' ? 'coffee' : 'prep';
     result.push({ id, x: f.x, y: f.y, width: 72, baseRise: 12, depth: f.x + f.y + .4, fixed: false, flip: f.rotation % 180 !== 0 });
 } return result; }
-export function paintArtFloor(c, p, asynchronous = false, includeWalls = true, appearance) {
+export function paintArtFloor(c, p, asynchronous = false, includeWalls = true, appearance, zoneFinishes) {
     const [w, h] = megaDimensions[p.level - 1];
     const polygon = (points, fill, stroke) => { c.beginPath(); points.forEach((a, i) => { const q = iso(a); i ? c.lineTo(q.x, q.y) : c.moveTo(q.x, q.y); }); c.closePath(); c.fillStyle = fill; c.fill(); if (stroke) {
         c.strokeStyle = stroke;
         c.lineWidth = .6;
         c.stroke();
     } };
-    // Individual logical tiles, warm ceramic glazing and deterministic wear. No baked room image.
-    const shades = appearance ? architecturePalette(appearance) : ['#dba774', '#d79a68', '#e0ac7b', '#d79f70', '#e6b387'];
-    polygon([{ x: 0, y: h }, { x: w, y: h }, { x: w, y: h + .25 }, { x: 0, y: h + .25 }], '#97633f');
-    polygon([{ x: w, y: 0 }, { x: w + .25, y: 0 }, { x: w + .25, y: h + .25 }, { x: w, y: h }], '#7f5438');
-    for (let y = 0; y < h; y++)
-        for (let x = 0; x < w; x++) {
-            polygon([{ x, y }, { x: x + 1, y }, { x: x + 1, y: y + 1 }, { x, y: y + 1 }], shades[(x * 17 + y * 31) % shades.length], '#f2d5b0');
-            const q = iso({ x: x + .2, y: y + .2 });
-            c.strokeStyle = '#f7dcb63b';
-            c.lineWidth = .6;
-            c.beginPath();
-            c.moveTo(q.x - 6, q.y);
-            c.lineTo(q.x + 3, q.y + 4);
-            c.stroke();
-        }
-    for (const z of megaZones(p)) {
-        polygon([{ x: z.x, y: z.y }, { x: z.x + z.w, y: z.y }, { x: z.x + z.w, y: z.y + z.h }, { x: z.x, y: z.y + z.h }], z.color + '99', '#d6ba92');
-        const q = iso({ x: z.x + z.w / 2, y: z.y + 1 });
-        c.fillStyle = '#765b43';
-        c.font = '12px system-ui';
-        c.textAlign = 'center';
-        c.fillText(z.name, q.x, q.y);
-    }
-    if (p.level >= 5) {
-        const zone = (x, y, W, H, color) => polygon([{ x, y }, { x: x + W, y }, { x: x + W, y: y + H }, { x, y: y + H }], color, '#ead8b2');
-        zone(2.1, .2, 1.5, Math.min(5, h - 1), '#bfc6a0');
-        if (!p.starterKitchenOnly)
-            zone((p.kitchenAnchorWidth ?? w) - 5, .2, 4, 2.6, '#c2b293');
-        if (p.prepIsland)
-            zone(14, 6.5, 4, 1.5, '#bfc6a0');
-        for (const [i, t] of p.tables.entries()) {
-            const angle = t.rotation * Math.PI / 180, point = (x, y) => ({ x: t.x + x * Math.cos(angle) - y * Math.sin(angle), y: t.y + x * Math.sin(angle) + y * Math.cos(angle) }), rug = (x, y, W, H, color) => polygon([point(x, y), point(x + W, y), point(x + W, y + H), point(x, y + H)], color, '#e8d4a5'), width = t.kind === 'long' ? 3.3 : t.kind === 'four' ? 2.6 : 1.9;
-            rug(-width / 2, -1.5, width, 3, ['#a1ac80', '#d3b57b', '#bd957f'][i % 3]);
-            rug(-width / 2 + .13, -1.36, width - .26, 2.72, ['#b8bf94', '#e3cc9d', '#d4b19b'][i % 3]);
-        }
-    }
+    // Same real grid, zones and furniture; approved Village30 motif is rendered, not baked.
+    paintVillageFloor(c, p, appearance, zoneFinishes);
     // Continuous plaster/oak wall backing; window/wood panel modules are independent sprites.
-    const wall = (a, b) => { const A = iso(a), B = iso(b); const gradient = c.createLinearGradient(0, A.y - 64, 0, B.y); gradient.addColorStop(0, '#f3e2c8'); gradient.addColorStop(1, '#d6bea0'); c.beginPath(); c.moveTo(A.x, A.y); c.lineTo(B.x, B.y); c.lineTo(B.x, B.y - 65); c.lineTo(A.x, A.y - 65); c.closePath(); c.fillStyle = gradient; c.fill(); c.strokeStyle = '#956c42'; c.lineWidth = 2; c.stroke(); };
+    const wall = (a, b) => { const A = iso(a), B = iso(b); const gradient = c.createLinearGradient(0, A.y - 24, 0, B.y); gradient.addColorStop(0, '#f3e2c8'); gradient.addColorStop(1, '#d6bea0'); c.beginPath(); c.moveTo(A.x, A.y); c.lineTo(B.x, B.y); c.lineTo(B.x, B.y - 24); c.lineTo(A.x, A.y - 24); c.closePath(); c.fillStyle = gradient; c.fill(); c.strokeStyle = '#956c42'; c.lineWidth = 2; c.stroke(); };
     wall({ x: 0, y: 0 }, { x: w, y: 0 });
     wall({ x: 0, y: 0 }, { x: 0, y: h });
     if (includeWalls)
@@ -126,7 +94,18 @@ export function paintMegaDecor(c, p, d) { const q = iso(d); if (paintStudioFurni
     c.drawImage(art, q.x - 14, q.y - (d.wall ? 38 : 24), 28, 28); }
 export const artResourceDiagnostics = () => ({ bitmaps: artBitmapCache.diagnostics, bitmapFallback, rawFragments: fragments.size, rawCanvasBytes: [...fragments.values()].reduce((n, c) => n + c.width * c.height * 4, 0), loadedImages: images.size });
 /** Same approved wall/window sprites on an independently invalidated layer. */
-export function paintArtWalls(c, p, asynchronous = false, appearance) { if (appearance) {
+export function paintArtWalls(c, p, asynchronous = false, appearance) { if(villageBackdropImage(villageBackdropTheme(appearance))){
+ const [w,h]=megaDimensions[p.level-1],selected=appearance?.selected??{wall:'wood',window:'wood',light:'wood'},style=selected.wall;
+ const point=(axis,t,z)=>iso(axis==='x'?{x:t,y:0}:{x:0,y:t},z),panel=(axis,start,end,low,high,fill,line)=>{let a=point(axis,start,low),b=point(axis,end,low),d=point(axis,end,high),e=point(axis,start,high);c.beginPath();c.moveTo(a.x,a.y);for(let p of [b,d,e])c.lineTo(p.x,p.y);c.closePath();c.fillStyle=fill;c.fill();if(line){c.strokeStyle=line;c.lineWidth=.65;c.stroke()}};
+ for(const [axis,length]of [['x',w],['y',h]])for(let t=0;t<length;t+=2){if((p.doors??[]).some(d=>d.wall===(axis==='x'?'north':'west')&&Math.abs(d.offset-(t+1))<1.5))continue;let end=Math.min(t+2,length);
+  if(style==='brick'){for(let row=0;row<3;row++)panel(axis,t,end,row*13,(row+1)*13,row%2?'#b58067':'#aa735c','#e3b79a')}
+  else if(style==='brand'){panel(axis,t,end,0,38,'#68503b','#ccb67c');panel(axis,t+.16,end-.16,6,31,'#795e44','#b8a06a')}
+  else if(style==='glass'){panel(axis,t,end,0,24,'#b3c4bc','#eaf0dc');panel(axis,t+.12,end-.12,5,20,'#d2dfd699','#8ca79c')}
+  else{panel(axis,t,end,0,24,'#a27c53','#e0bf8d');panel(axis,t,end,10,11,'#7f5c3e')}
+  const sill={wood:'#dbb87d',brick:'#b26e52',glass:'#b7d3c9',brand:'#d5bc7a'}[selected.window]??'#dbb87d';panel(axis,t,end,style==='brick'||style==='brand'?38:24,style==='brick'||style==='brand'?40:26,sill);
+  if(selected.light!=='wood'&&t%6===0){let q=point(axis,t+1,64);c.save();c.fillStyle=selected.light==='brand'?'#f6d784':'#fff4c8';c.shadowColor='#ffc96e';c.shadowBlur=9;c.beginPath();c.arc(q.x,q.y,2.4,0,Math.PI*2);c.fill();c.restore()}
+ }return;
+} if (appearance) {
     paintArchitectureWalls(c, p, appearance, asynchronous);
     return;
 } const [w, h] = megaDimensions[p.level - 1]; for (let x = 1; x < w; x += 2) {

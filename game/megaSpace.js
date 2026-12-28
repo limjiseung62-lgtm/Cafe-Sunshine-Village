@@ -19,7 +19,7 @@ export const megaEnabled = (g) => g.mode === 'CAFE_GROWTH' && !!g.mega && (g.caf
 export const toEngine = (p) => ({ x: p.x * 8, y: p.y * 12 }), toTile = (p) => ({ x: p.x / 8, y: p.y / 12 });
 export const iso = (p, z = 0) => ({ x: (p.x - p.y) * 24, y: (p.x + p.y) * 12 - z });
 export const uniso = (p) => ({ x: (p.x / 24 + p.y / 12) / 2, y: (p.y / 12 - p.x / 24) / 2 });
-export function defaultMegaPlan(level, branch = null) { const centers = [[3.5, 2.5], [6.5, 2.5], [8.5, 4.5], [4.5, 7.5], [10.5, 9.5], [13.5, 4.5], [15.5, 11.5]]; return { version: 1, level, branch, tables: centers.slice(0, megaBudget[level - 1] / 2).map(([x, y], i) => ({ id: 'mega-' + (i + 1), kind: 'two', x, y, rotation: 0 })), decor: [] }; }
+export function defaultMegaPlan(level, branch = null) { const centers = [[3.5, 3.75], level >= 4 ? [7, 3.5] : [6.5, 2.5], level >= 4 ? [10, 5] : [8.5, 4.5], [4.5, 7.5], [10.5, 9.5], [13.5, 4.5], [15.5, 11.5]]; return { version: 1, level, branch, tables: centers.slice(0, megaBudget[level - 1] / 2).map(([x, y], i) => ({ id: 'mega-' + (i + 1), kind: 'two', x, y, rotation: 0 })), decor: [] }; }
 export function newMegaState(paid = false) { return { ...(paid ? { paid: { spaceLevel: 1, receipts: [] } } : {}), version: 1, source: 'new', plans: { [megaKey(1)]: { ...defaultMegaPlan(1), ...(paid ? { entry: { x: .5, y: 5.5 } } : {}) } } }; }
 export function ensureMegaPlan(state, level, branch) { if (state.paid)
     level = state.paid.spaceLevel; const key = megaKey(level, branch); if (state.plans[key]) {

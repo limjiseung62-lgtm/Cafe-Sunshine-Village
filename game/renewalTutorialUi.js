@@ -1,3 +1,5 @@
+import { showZoneFinish } from './villageZoneFinish.js';
+import { pollNeighborScenes, mountNeighborReplay, appendNeighborReplays } from './neighborSupportUi.js';
 import{availableUiFeatures}from'./featureVisibility.js';
 import { mountRewardWallet } from './renewalRewardUi.js';
 import { newTutorialPause, beginTutorialPause, endTutorialPause } from './tutorialPause.js';
@@ -5,13 +7,15 @@ import { newRenewalTutorials, pendingTutorials, tutorialLevels, tutorialTitles }
 import { tutorialGuideSteps } from './tutorialGuideSteps.js';
 import{unlocked}from'./progressiveFeatures.js';
 import { activeMini } from './miniGames.js';
+document.addEventListener('cafe-zone-finish',e=>{if(current)showZoneFinish(current,flush,e.detail?.zone)});
+function primaryActions(){const learn=document.getElementById('make'),grow=document.getElementById('live-mega-management');if(learn){const label=learn.querySelector('span');if(label&&/^음식\s*만들기/.test(label.textContent)){label.textContent='문제 풀기';learn.setAttribute('aria-label','문제 풀기')}else if(!label&&/^음식\s*만들기/.test(learn.textContent)){learn.textContent='문제 풀기';learn.setAttribute('aria-label','문제 풀기')}}if(grow&&grow.textContent!=='가게 키우기')grow.textContent='가게 키우기'}
 let current, flush = () => false, dialog;
 function progress(g) { if (g.mega?.finalGrowth?.renewal)
     return g.mega.finalGrowth.renewal.tutorials ??= newRenewalTutorials(); g.tutorialPause ??= newTutorialPause(); return g.tutorialPause.progress ??= newRenewalTutorials(); }
 const enabled = (g) => !!g.mega?.finalGrowth?.renewal;
-export function beginRenewalTutorials(g, save, flow) { dialog?.remove(); dialog = undefined; current = g; flush = save; mountRewardWallet(g, save); document.getElementById('renewal-help')?.remove(); if (!enabled(g))
+export function beginRenewalTutorials(g, save, flow) { dialog?.remove(); dialog = undefined; current = g; flush = save; if(enabled(g))primaryActions(); mountNeighborReplay(g,save); mountRewardWallet(g, save); document.getElementById('renewal-help')?.remove(); if (!enabled(g))
     return; const b = document.createElement('button'); b.id = 'renewal-help'; b.textContent = '카페 이용 안내'; b.style.minHeight = '48px'; b.onclick = () => help(g); document.getElementById('playing')?.append(b); }
-export function pollRenewalTutorials(g) { if(g===current && enabled(g) && unlocked(g,'missions') && !document.getElementById('renewal-reward-wallet'))mountRewardWallet(g,flush); if (g !== current || !enabled(g) || dialog || g.status !== 'RUNNING' || activeMini(g) || document.querySelector('dialog[open]') || !document.getElementById('problem-panel')?.hidden)
+export function pollRenewalTutorials(g) { if(g===current && enabled(g))primaryActions(); if(g===current && pollNeighborScenes(g,flush))return; if(g===current && enabled(g) && unlocked(g,'missions') && !document.getElementById('renewal-reward-wallet'))mountRewardWallet(g,flush); if (g !== current || !enabled(g) || dialog || g.status !== 'RUNNING' || activeMini(g) || document.querySelector('dialog[open]') || !document.getElementById('problem-panel')?.hidden)
     return; const active = g.tutorialPause?.active?.reasons[0], level = active ? Number(active.slice(9)) : pendingTutorials(progress(g), g.cafeLevel).find(level=>guideAvailable(g,level)); if (level)
     void open(g, level); }
 function help(g) { if (dialog || document.querySelector('dialog[open]'))
@@ -23,7 +27,7 @@ function help(g) { if (dialog || document.querySelector('dialog[open]'))
     b.disabled = level > g.cafeLevel;
     b.onclick = () => { d.remove(); void open(g, level); };
     d.append(b);
-} const back = document.createElement('button'); back.textContent = '닫기'; back.onclick = () => d.remove(); d.append(back); document.body.append(d); d.showModal(); }
+} appendNeighborReplays(d,g,flush); const back = document.createElement('button'); back.textContent = '닫기'; back.onclick = () => d.remove(); d.append(back); document.body.append(d); d.showModal(); }
 async function open(g, level) {
     if (dialog || g.status !== 'RUNNING')
         return;

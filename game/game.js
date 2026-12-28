@@ -1,10 +1,11 @@
+import { grantNeighborSupport } from './neighborSupport.js';
 import { menuQualityEnabled, refreshMenuQuality, qualityPriceMultiplier, qualityUpgradeMultiplier } from './renewalMenuQuality.js';
 import { renewalGuestAllowed } from './renewalRosterPolicy.js';
 import { renderPhase, renderPhaseMetrics, recordArrival } from './renderPhaseTiming.js';
 import { lateServiceInterval } from './lateServiceDemand.js';
 import { growthArrivalInterval, seatedGuestStates } from './growthArrivals.js';
 import { pollCrewChanges } from './finalSupply.js';
-import { renewalGrowthCosts } from './renewalPolicy.js';
+import { renewalGrowthCosts, renewalExpansionLevel } from './renewalPolicy.js';
 import { growthMenuDefinitions } from './menuResearch.js';
 import { finalSpecializationFor } from './finalSpecialization.js';
 import { finalProduction, finalPriceFactor, signatureMenusFor, brandSignatureChance, brandVisitBonus } from './finalSpecializationState.js';
@@ -280,6 +281,7 @@ export class CafeGame {
         for (const definition of (this.mode === 'CAFE_GROWTH' && this.mega?.finalGrowth?.renewal ? growthMenuDefinitions(next.level, this.management, this.mega.finalGrowth) : [...menuDefinitions, ...signatureMenusFor(next.level, finalSpecializationFor(this))]).filter(m => m.unlockCafeLevel === next.level && !this.menus.some(owned => owned.menuId === m.menuId)))
             this.menus.push({ ...definition, stock: Math.min(this.warehouse.capacity, balance.stock.newMenuInitial), maxStock: this.warehouse.capacity });
         refreshMenuQuality(this);
+        if (this.cafeLevel >= renewalExpansionLevel(4, this.mega?.finalGrowth?.renewal)) grantNeighborSupport(this, 'qualified', this.elapsedTime);
     } return result; }
     upgradeWarehouse() { if (this.mode === 'CAFE_GROWTH' && this.mega?.finalGrowth?.renewal?.origin === 'new' && this.cafeLevel < 4)
         return { ok: false, reason: '창고 강화는 Lv.4부터 가능해요.' }; const next = this.nextWarehouse; if (!next)
@@ -337,6 +339,7 @@ export class CafeGame {
     recordAnswer(correct, difficulty = 1, quantityOverride) { if (this.status !== 'RUNNING' || activeMini(this))
         return; this.stats.attempted++; if (correct) {
         this.stats.correct++;
+        grantNeighborSupport(this, 'correct', this.elapsedTime);
         const boosted = this.boosterRemaining > 0;
         const quantity = quantityOverride === 0 ? 0 : this.mode === 'CAFE_GROWTH' && this.mega?.paid ? Math.max(this.productionAmount, quantityOverride ?? (boosted ? 3 : balance.productionPerCorrect)) : quantityOverride ?? (boosted ? 3 : balance.productionPerCorrect);
         if (boosted && quantityOverride === undefined) {
@@ -388,6 +391,7 @@ export class CafeGame {
         g.paid = true;
         this.hospitality.reward(this, g);
         this.events.paid(g, this);
+        grantNeighborSupport(this, 'sale', this.elapsedTime);
         this.growthObserver?.(g);
     } }
     transition(g, state) { g.state = state; g.elapsed = 0; if (['EATING', 'PAYING', 'LEAVING', 'DONE'].includes(state))
