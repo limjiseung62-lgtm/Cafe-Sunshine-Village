@@ -1,5 +1,5 @@
 import{retainedUnitObjectives}from'https://school-quest-cplus.pages.dev/student-sdk/master-completion-01-candidate/common/src/boundary.mjs';
-import{providerForScope}from'https://school-quest-cplus.pages.dev/student-sdk/master-completion-01-candidate/common/src/provider-launch.mjs';
+import{providerForScope}from'https://school-quest-cplus.pages.dev/student-sdk/cafe-sq4math20261221-03/common/src/provider-launch.mjs';
 // Adapted from the existing sq-math-launch/1 and Phase2A URL codec.
 // Transport never grants approval. The installed supplier remains authoritative.
 export const UNIT_VERSION='school-quest-launch/2';
