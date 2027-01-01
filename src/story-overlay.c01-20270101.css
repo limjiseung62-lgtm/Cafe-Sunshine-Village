@@ -1,0 +1,4 @@
+/* Keep the existing art/dialogue inside a modal over the same live cafe. */
+#story-dialog[data-live-story="true"]{width:min(1080px,94vw);height:min(760px,85dvh);max-width:94vw;max-height:85dvh;inset:0;margin:auto;border:2px solid #c4aa74;border-radius:18px;box-shadow:0 16px 70px #182e20aa;overflow:hidden}
+#story-dialog[data-live-story="true"]::backdrop{background:rgba(24,44,32,.38)}
+@media(max-width:600px){#story-dialog[data-live-story="true"]{width:96vw;max-width:96vw;height:88dvh;max-height:88dvh;border-radius:12px}}
